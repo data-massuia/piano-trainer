@@ -29,6 +29,9 @@ Inspired by Simply Piano, scoped to an MVP that delivers the core play-along exp
 - Falling notes (waterfall) view
 - Mobile / tablet support
 - Chord detection (polyphonic)
+- Settings screen (mic selection, volume control)
+- Auto-update mechanism
+- Linux support
 
 ---
 
@@ -69,23 +72,32 @@ MIDI files stored locally in the app's data directory, organized by difficulty. 
 
 ### Song Metadata (JSON)
 
+The song catalog is a single `songs.json` file bundled with the app at build time. It is an array of song entries:
+
 ```json
-{
-  "id": "fur-elise",
-  "title": "Fur Elise",
-  "artist": "Beethoven",
-  "difficulty": "intermediate",
-  "midiFile": "fur-elise.mid",
-  "durationSeconds": 180,
-  "noteCount": 342
-}
+[
+  {
+    "id": "fur-elise",
+    "title": "Fur Elise",
+    "artist": "Beethoven",
+    "difficulty": "intermediate",
+    "midiFile": "fur-elise.mid",
+    "trackIndex": 0,
+    "durationSeconds": 180,
+    "noteCount": 342
+  }
+]
 ```
+
+- `trackIndex`: the MIDI track containing the melody to play (determined during manual curation of each song)
 
 ### Difficulty Levels
 
-- **Beginner** — single hand, simple melodies, limited note range (middle C area), slow tempo
-- **Intermediate** — both hands possible, wider range, moderate tempo
-- **Advanced** — complex pieces, fast passages, full keyboard range
+All levels are monophonic (one note at a time) for MVP, since pitch detection is monophonic.
+
+- **Beginner** — single hand, simple melodies, limited note range (middle C area). Songs curated for naturally slow tempos
+- **Intermediate** — single hand but wider note range, moderate tempo, more rhythmic variety
+- **Advanced** — fast passages, full keyboard range, complex rhythms. Still single-note melodies
 
 ### Song Library Screen
 
@@ -103,7 +115,9 @@ Extract from each MIDI file:
 - Note events (pitch, start time, duration)
 - Tempo / BPM
 - Time signature
-- Piano track only (ignore other instruments)
+- Use the track specified by `trackIndex` in the song metadata (ignore other tracks)
+
+**Chord flattening**: if a curated MIDI track contains chords (simultaneous notes), only the highest note is kept. This ensures all songs are monophonic for the pitch detection pipeline.
 
 Library: `@tonejs/midi` for parsing MIDI files in TypeScript.
 
@@ -118,8 +132,10 @@ Library: `@tonejs/midi` for parsing MIDI files in TypeScript.
 
 ### Staff Rendering
 
-- Standard treble clef (and bass clef when the song uses left hand)
-- Notes rendered on the staff with correct line/space positioning
+Use **VexFlow** (open-source music notation library) to render staff notation on Canvas. This avoids building a custom renderer for accidentals, ledger lines, stems, beams, rests, key/time signatures, etc.
+
+- Standard treble clef (bass clef added if song's range extends below middle C)
+- Notes rendered on the staff with correct line/space positioning via VexFlow
 - Vertical **playhead line** moves left-to-right at the song's tempo
 - Notes left of playhead = already played; right = upcoming
 - Staff scrolls horizontally so the playhead stays roughly center-screen
@@ -130,7 +146,7 @@ Library: `@tonejs/midi` for parsing MIDI files in TypeScript.
 - As the playhead reaches a note, the app checks detected pitch:
   - **Green** = correct note played within timing tolerance
   - **Red** = wrong note played, or note missed entirely
-- Timing tolerance window: ~300ms centered on the note's exact time (150ms before, 150ms after). Tunable.
+- Timing tolerance window: 300ms centered on the note's exact time (150ms before, 150ms after). Hardcoded constant in MVP.
 
 ### Virtual Keyboard
 
@@ -141,8 +157,8 @@ Library: `@tonejs/midi` for parsing MIDI files in TypeScript.
 ### Audio Playback
 
 - Backing track / accompaniment plays from MIDI data using a synth library (Tone.js)
-- The melody track the user plays is either silent or played very softly
-- This prevents the mic from picking up the melody and falsely scoring it
+- The melody track the user plays is **muted** (not played through speakers at all)
+- **Headphones are strongly recommended** and surfaced in the UI before starting a song. Without headphones, backing track audio bleeds into the mic and degrades detection. If no headphones are detected, show a warning but allow the user to continue
 
 ---
 
@@ -169,9 +185,17 @@ Library: `@tonejs/midi` for parsing MIDI files in TypeScript.
 
 Fast enough for real-time feedback.
 
+### Microphone Onboarding
+
+On first launch (or if permission is not yet granted):
+1. Show a screen explaining that the app needs microphone access to detect notes
+2. Request OS microphone permission (macOS / Windows)
+3. If denied: show an error screen with instructions to enable it in system settings. The app cannot function without mic access
+4. If granted: run a quick mic test — ask user to play any note, confirm the app detects it. This validates the pipeline works before the user starts a song
+
 ### Microphone Challenges & Mitigations
 
-- **App audio bleed** — recommend headphones in UI; duck backing track volume during active listening
+- **App audio bleed** — headphones strongly recommended (see Audio Playback section); melody track is muted
 - **Background noise** — confidence threshold filters ambient noise
 - **Polyphony** — MVP supports monophonic detection only (single note at a time). Sufficient for beginner/intermediate melodies
 
@@ -182,9 +206,17 @@ Fast enough for real-time feedback.
 ### Responsibilities
 
 - Load parsed MIDI data into a timeline of expected note events
-- Start a clock when song begins, synced with audio playback
+- Start a clock when song begins, synced with audio playback (see Clock Synchronization below)
 - Each frame (~60fps): determine which notes should be active
 - Compare incoming detected notes against expected notes
+
+### Clock Synchronization
+
+All timing is driven by **Tone.js Transport** as the single source of truth:
+- Tone.js Transport starts playback and provides the current song position via `Tone.Transport.seconds`
+- The Canvas renderer reads `Tone.Transport.seconds` each frame to position the playhead
+- Rust backend timestamps use `performance.now()` — the frontend converts detected note timestamps to song position by subtracting the song start time
+- This avoids clock drift since there is only one authoritative clock (the AudioContext clock underlying Tone.js)
 
 ### Note Matching Logic
 
@@ -193,6 +225,7 @@ Fast enough for real-time feedback.
 - Wrong pitch detected during window → **wrong** (red)
 - Window passes with no detection → **miss** (red)
 - Each note can only be matched once (no double-counting)
+- **Extra notes** (played outside any hit window) are **ignored** — no penalty. This prevents punishing accidental key brushes and keeps scoring simple
 
 ### Score Calculation
 
@@ -223,13 +256,27 @@ LOADING → COUNTDOWN (3-2-1) → PLAYING → FINISHED (score screen)
 
 The 3-2-1 countdown gives the user time to prepare before music starts.
 
+### Pause & Quit
+
+- User can press **Escape** or a pause button to pause mid-song
+- Pause stops the Tone.js Transport, the playhead, and pitch detection
+- From pause: "Resume", "Restart", or "Quit to Library"
+- Quitting mid-song shows no score (returns to library)
+
+### Error Handling
+
+- **No microphone found**: show error screen with instructions, block song playback
+- **Microphone permission denied**: show instructions to enable in OS settings
+- **Malformed MIDI file**: skip the song, show "This song couldn't be loaded" in the library
+- **Sustained low-confidence detection**: no special handling — notes are simply missed, which reflects in the score. The mic test during onboarding catches hardware issues early
+
 ---
 
 ## 6. Tech Stack Summary
 
 ### Frontend
 - **Framework**: React 18+ with TypeScript
-- **Rendering**: HTML Canvas (for staff notation and virtual keyboard)
+- **Rendering**: HTML Canvas via **VexFlow** (music notation) + custom Canvas (virtual keyboard)
 - **MIDI parsing**: `@tonejs/midi`
 - **Audio playback/synth**: `Tone.js`
 - **State management**: React context or Zustand (lightweight)
