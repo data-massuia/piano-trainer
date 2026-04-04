@@ -104,6 +104,13 @@ body { background: var(--bg); min-height: 100vh; }
 .pause-overlay__title { font-size: 2rem; font-weight: 800; }
 .pause-overlay__actions { display: flex; gap: 1rem; justify-content: center; }
 
+/* ─── Play Along Loading / Error ──────────────────────────────── */
+.play-along-loading, .play-along-error {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.2rem; min-height: 60vh; color: var(--text-muted);
+}
+.play-along-error__msg { color: var(--wrong); text-align: center; max-width: 360px; }
+
 /* ─── Score Screen ─────────────────────────────────────────────── */
 .score-screen { max-width: 420px; text-align: center; display: flex; flex-direction: column; gap: 1.2rem; align-items: center; }
 .score-screen__title { font-size: 2rem; font-weight: 800; }

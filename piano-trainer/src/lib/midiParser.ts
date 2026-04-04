@@ -31,11 +31,13 @@ export function flattenChords(notes: NoteEvent[]): NoteEvent[] {
 export function parseMidi(midiData: ArrayBuffer, trackIndex: number): NoteEvent[] {
   const midi = new Midi(midiData);
 
-  if (trackIndex >= midi.tracks.length) {
-    throw new Error(`Track index ${trackIndex} out of range (${midi.tracks.length} tracks)`);
+  if (midi.tracks.length === 0) {
+    throw new Error('MIDI file has no tracks');
   }
 
-  const track = midi.tracks[trackIndex];
+  // Fall back to track 0 if requested index is out of range
+  const idx = trackIndex < midi.tracks.length ? trackIndex : 0;
+  const track = midi.tracks[idx];
   const notes: NoteEvent[] = track.notes.map((note) => ({
     midi: note.midi,
     name: midiNoteToName(note.midi),

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useGameStore } from '../stores/gameStore';
 import { usePitchDetection } from '../hooks/usePitchDetection';
 import { useAudioPlayback } from '../hooks/useAudioPlayback';
@@ -34,6 +34,7 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
 
   const notesRef = useRef<NoteEvent[]>([]);
   const scoredRef = useRef<ScoredNote[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   // Keep scoredRef in sync
   useEffect(() => {
@@ -58,18 +59,46 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
   useEffect(() => {
     if (!currentSong) return;
 
+    setLoadError(null);
+    let cancelled = false;
+
     async function load() {
       const url = `/midi/${currentSong!.midiFile}`;
-      const res = await fetch(url);
-      const buf = await res.arrayBuffer();
-      const notes = parseMidi(buf, currentSong!.trackIndex);
+      let buf: ArrayBuffer;
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status} fetching ${url}`);
+        buf = await res.arrayBuffer();
+      } catch (err) {
+        if (!cancelled) setLoadError(`Could not load song file: ${String(err)}`);
+        return;
+      }
+
+      let notes: NoteEvent[];
+      try {
+        notes = parseMidi(buf, currentSong!.trackIndex);
+      } catch (err) {
+        if (!cancelled) setLoadError(`Could not parse MIDI: ${String(err)}`);
+        return;
+      }
+
+      if (cancelled) return;
+
+      if (notes.length === 0) {
+        setLoadError('Song has no notes.');
+        return;
+      }
+
       notesRef.current = notes;
       scoredRef.current = notes.map((n) => ({ expected: n, result: 'pending' as const }));
       updateScoredNotes(scoredRef.current);
       startCountdown();
     }
 
-    load().catch(console.error);
+    load();
+
+    return () => { cancelled = true; };
   }, [currentSong]);
 
   // Match incoming notes against scored notes
@@ -86,12 +115,10 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
 
   // Start audio when countdown finishes
   const onCountdownFinished = useCallback(async () => {
-    const bpm = 120; // default; could use getMidiTempo from parsed MIDI
     startPlaying();
-    await start(notesRef.current, bpm);
+    await start(notesRef.current, 120);
   }, [start, startPlaying]);
 
-  // Pause/resume
   const handlePause = useCallback(() => {
     pauseGame();
     pause();
@@ -123,6 +150,25 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
   }, [gameState, handlePause, handleResume, handleQuit]);
 
   if (!currentSong) return null;
+
+  // Error state
+  if (loadError) {
+    return (
+      <div className="play-along-error">
+        <p className="play-along-error__msg">{loadError}</p>
+        <button className="btn btn--secondary" onClick={handleQuit}>Back</button>
+      </div>
+    );
+  }
+
+  // Loading state (MIDI not yet parsed)
+  if (gameState === 'loading') {
+    return (
+      <div className="play-along-loading">
+        <p>Loading {currentSong.title}…</p>
+      </div>
+    );
+  }
 
   const expectedNote = scoredNotes.find(
     (sn) =>
