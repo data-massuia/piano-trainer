@@ -120,8 +120,9 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
     // If we've reached or passed the note's timestamp and still haven't frozen, freeze now
     if (elapsedSeconds >= nextNote.time && !waitingForNote) {
       setWaitingForNote(true);
+      pause();
     }
-  }, [elapsedSeconds, playMode, gameState, waitingForNote, setWaitingForNote]);
+  }, [elapsedSeconds, playMode, gameState, waitingForNote, setWaitingForNote, pause]);
 
   // Match incoming notes against scored notes
   useEffect(() => {
@@ -146,6 +147,7 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
         scoredRef.current = updated;
         updateScoredNotes(updated);
         setWaitingForNote(false);
+        resume();
         // nextPendingIdxRef will advance via the scoredNotes sync useEffect above
       } else if (timeUntilNote > 0 && timeUntilNote <= 0.4) {
         // Early tolerance: correct note played within 400ms before it's due
@@ -169,7 +171,7 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
     const withMisses = markMissedNotes(updated, elapsedSeconds);
     scoredRef.current = withMisses;
     updateScoredNotes(withMisses);
-  }, [lastNote, gameState, elapsedSeconds, playMode, waitingForNote, setWaitingForNote, updateScoredNotes]);
+  }, [lastNote, gameState, elapsedSeconds, playMode, waitingForNote, setWaitingForNote, updateScoredNotes, resume]);
 
   // Start audio when countdown finishes
   const onCountdownFinished = useCallback(async () => {
