@@ -136,11 +136,12 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
       const timeUntilNote = nextNote.time - elapsedSeconds;
 
       if (waitingForNote) {
-        // Clock is frozen — score this note now (hit or wrong) and resume
+        // Clock is frozen — only unfreeze when the correct note is played
+        const isHit = nextNote.name === lastNote.note;
+        if (!isHit) return; // wrong note: keep waiting, don't score yet
         const updated = scoredRef.current.map((sn, i) => {
           if (i !== idx) return sn;
-          const isHit = sn.expected.name === lastNote.note;
-          return { ...sn, result: (isHit ? 'hit' : 'wrong') as ScoredNote['result'] };
+          return { ...sn, result: 'hit' as ScoredNote['result'] };
         });
         scoredRef.current = updated;
         updateScoredNotes(updated);
