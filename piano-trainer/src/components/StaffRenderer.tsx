@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { Renderer, Stave, StaveNote, Voice, Formatter, Accidental } from 'vexflow';
 import type { NoteEvent, ScoredNote } from '../types/song';
 
 interface Props {
@@ -10,116 +9,205 @@ interface Props {
   height?: number;
 }
 
-const NOTES_PER_MEASURE = 4;
-const VISIBLE_MEASURES = 3;
-const STAVE_WIDTH = 200;
-const STAVE_X = 10;
-const STAVE_Y = 20;
+// Layout constants
+const LINE_SPACING = 13;       // pixels between staff lines
+const PIXELS_PER_SEC = 130;    // scroll speed
+const PLAYHEAD_X = 160;        // fixed x of the "now" line
+const NOTE_RX = 8;             // note head x-radius
+const NOTE_RY = 6;             // note head y-radius
+const CLEF_AREA = 48;          // left margin reserved for clef
+
+// Chromatic semitone → diatonic position within octave (C=0 … B=6)
+const CHROMATIC_TO_DIATONIC = [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6];
+const BLACK_SEMITONES = new Set([1, 3, 6, 8, 10]);
+
+// E4 absolute diatonic step (reference = bottom staff line in treble clef)
+const E4_DIATONIC = 4 * 7 + 2; // octave 4 × 7 + diatonic(E)=2  →  30
+
+function midiToDiatonicStep(midi: number): number {
+  const octave = Math.floor(midi / 12) - 1;
+  return octave * 7 + CHROMATIC_TO_DIATONIC[midi % 12] - E4_DIATONIC;
+}
 
 function resultColor(result: ScoredNote['result']): string {
   switch (result) {
     case 'hit':     return '#4ade80';
     case 'wrong':   return '#f87171';
-    case 'miss':    return '#94a3b8';
-    default:        return '#ffffff';
+    case 'miss':    return '#64748b';
+    default:        return '#e2e8f0';
   }
-}
-
-/** Convert note name like "C4", "F#3" to VexFlow key "c/4", "f#/3" */
-function toVexKey(name: string): string {
-  const m = name.match(/^([A-Ga-g][#b]?)(\d+)$/);
-  if (!m) return 'c/4';
-  return `${m[1].toLowerCase()}/${m[2]}`;
-}
-
-function clearEl(el: HTMLElement) {
-  while (el.firstChild) el.removeChild(el.firstChild);
 }
 
 export function StaffRenderer({
   notes,
   scoredNotes,
   currentTimeSec,
-  width = VISIBLE_MEASURES * STAVE_WIDTH + STAVE_X * 2,
-  height = 140,
+  width = 640,
+  height = 160,
 }: Props) {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
+  // Refs that the RAF loop reads so it never captures stale closures
+  const timeRef = useRef(currentTimeSec);
+  const notesRef = useRef(notes);
+  const scoredRef = useRef(scoredNotes);
+
+  useEffect(() => { timeRef.current = currentTimeSec; }, [currentTimeSec]);
+  useEffect(() => { notesRef.current = notes; }, [notes]);
+  useEffect(() => { scoredRef.current = scoredNotes; }, [scoredNotes]);
+
+  // Start the RAF render loop once
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container || notes.length === 0) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d')!;
 
-    clearEl(container);
+    // Staff geometry — computed once from fixed dimensions
+    const staffTop = height / 2 - LINE_SPACING * 2 - 4;
+    const bottomLineY = staffTop + LINE_SPACING * 4; // E4 reference line
 
-    try {
-      const renderer = new Renderer(container, Renderer.Backends.SVG);
-      renderer.resize(width, height);
-      const ctx = renderer.getContext();
-      ctx.setFillStyle('#ffffff');
-      ctx.setStrokeStyle('#ffffff');
-
-      // Which note are we on?
-      const curIdx = notes.findIndex(n => n.time > currentTimeSec);
-      const currentNoteIdx = curIdx === -1 ? notes.length - 1 : curIdx;
-      const startMeasure = Math.max(0, Math.floor(currentNoteIdx / NOTES_PER_MEASURE) - 1);
-      const startNoteIdx = startMeasure * NOTES_PER_MEASURE;
-
-      let xOffset = STAVE_X;
-      for (let m = 0; m < VISIBLE_MEASURES; m++) {
-        const sliceStart = startNoteIdx + m * NOTES_PER_MEASURE;
-        const sliceEnd = sliceStart + NOTES_PER_MEASURE;
-        const measureNotes = notes.slice(sliceStart, sliceEnd);
-        if (measureNotes.length === 0) break;
-
-        // Pad to 4 notes with rests if needed
-        while (measureNotes.length < NOTES_PER_MEASURE) {
-          measureNotes.push({ ...measureNotes[measureNotes.length - 1], midi: -1, name: 'r' });
-        }
-
-        const stave = new Stave(xOffset, STAVE_Y, STAVE_WIDTH);
-        if (m === 0) stave.addClef('treble').addTimeSignature('4/4');
-        stave.setContext(ctx).draw();
-
-        const vfNotes = measureNotes.map((n, i) => {
-          const globalIdx = sliceStart + i;
-          const color = globalIdx < scoredNotes.length ? resultColor(scoredNotes[globalIdx].result) : '#ffffff';
-
-          if (n.name === 'r') {
-            const rest = new StaveNote({ keys: ['b/4'], duration: 'qr' });
-            rest.setStyle({ fillStyle: '#555', strokeStyle: '#555' });
-            return rest;
-          }
-
-          const key = toVexKey(n.name);
-          const sn = new StaveNote({ keys: [key], duration: 'q' });
-          sn.setStyle({ fillStyle: color, strokeStyle: color });
-
-          // Add accidental if needed
-          if (key.includes('#')) sn.addModifier(new Accidental('#'), 0);
-          else if (key.includes('b')) sn.addModifier(new Accidental('b'), 0);
-
-          return sn;
-        });
-
-        const voice = new Voice({ numBeats: 4, beatValue: 4 }).setStrict(false);
-        voice.addTickables(vfNotes);
-        new Formatter().joinVoices([voice]).format([voice], STAVE_WIDTH - 40);
-        voice.draw(ctx, stave);
-
-        xOffset += STAVE_WIDTH;
-      }
-    } catch (err) {
-      console.error('StaffRenderer error:', err);
+    function noteY(midi: number): number {
+      const step = midiToDiatonicStep(midi);
+      return bottomLineY - step * (LINE_SPACING / 2);
     }
 
-    return () => { clearEl(container); };
-  }, [notes, scoredNotes, currentTimeSec, width, height]);
+    function drawLedgerLines(x: number, midi: number, color: string) {
+      const step = midiToDiatonicStep(midi);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      // Lines below staff (C4 = step –2, B3 = step –3, …)
+      if (step <= -2) {
+        for (let s = -2; s >= Math.floor(step / 2) * 2; s -= 2) {
+          const y = bottomLineY - s * (LINE_SPACING / 2);
+          ctx.beginPath();
+          ctx.moveTo(x - NOTE_RX - 3, y);
+          ctx.lineTo(x + NOTE_RX + 3, y);
+          ctx.stroke();
+        }
+      }
+      // Lines above staff (G5 = step 10, A5 = step 11, …)
+      if (step >= 10) {
+        for (let s = 10; s <= Math.ceil(step / 2) * 2; s += 2) {
+          const y = bottomLineY - s * (LINE_SPACING / 2);
+          ctx.beginPath();
+          ctx.moveTo(x - NOTE_RX - 3, y);
+          ctx.lineTo(x + NOTE_RX + 3, y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    let rafId: number;
+
+    function draw() {
+      const t = timeRef.current;
+      const allNotes = notesRef.current;
+      const scored = scoredRef.current;
+
+      // ── Background ────────────────────────────────────────────────
+      ctx.fillStyle = '#1a1a2e';
+      ctx.fillRect(0, 0, width, height);
+
+      // ── Staff lines ───────────────────────────────────────────────
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 5; i++) {
+        const y = staffTop + i * LINE_SPACING + 0.5;
+        ctx.beginPath();
+        ctx.moveTo(CLEF_AREA, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // ── Treble clef ───────────────────────────────────────────────
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = `${LINE_SPACING * 5.2}px serif`;
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText('𝄞', 6, bottomLineY + LINE_SPACING * 0.3);
+
+      // ── Playhead line ─────────────────────────────────────────────
+      ctx.strokeStyle = 'rgba(148, 197, 253, 0.8)';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      ctx.moveTo(PLAYHEAD_X, staffTop - 12);
+      ctx.lineTo(PLAYHEAD_X, bottomLineY + 12);
+      ctx.stroke();
+
+      // Playhead glow
+      ctx.strokeStyle = 'rgba(148, 197, 253, 0.2)';
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(PLAYHEAD_X, staffTop - 12);
+      ctx.lineTo(PLAYHEAD_X, bottomLineY + 12);
+      ctx.stroke();
+
+      // ── Notes ─────────────────────────────────────────────────────
+      allNotes.forEach((note, i) => {
+        const x = PLAYHEAD_X + (note.time - t) * PIXELS_PER_SEC;
+        if (x < CLEF_AREA - NOTE_RX - 20 || x > width + NOTE_RX + 20) return;
+
+        const y = noteY(note.midi);
+        const result = scored[i]?.result ?? 'pending';
+        const color = resultColor(result);
+        const isSharp = BLACK_SEMITONES.has(note.midi % 12);
+
+        // Ledger lines
+        drawLedgerLines(x, note.midi, '#475569');
+
+        // Sharp symbol
+        if (isSharp) {
+          ctx.fillStyle = color;
+          ctx.font = `bold ${LINE_SPACING + 2}px sans-serif`;
+          ctx.textBaseline = 'middle';
+          ctx.fillText('♯', x - NOTE_RX - 12, y);
+        }
+
+        // Note head
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.ellipse(x, y, NOTE_RX, NOTE_RY, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stem
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        if (y >= staffTop + LINE_SPACING * 2) {
+          // Stem up (from right side of note)
+          ctx.moveTo(x + NOTE_RX - 1, y - 2);
+          ctx.lineTo(x + NOTE_RX - 1, y - LINE_SPACING * 3.5);
+        } else {
+          // Stem down (from left side of note)
+          ctx.moveTo(x - NOTE_RX + 1, y + 2);
+          ctx.lineTo(x - NOTE_RX + 1, y + LINE_SPACING * 3.5);
+        }
+        ctx.stroke();
+
+        // Highlight ring when note is at playhead (within 100ms)
+        if (Math.abs(note.time - t) < 0.1) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(x, y, NOTE_RX + 4, NOTE_RY + 4, -0.25, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      });
+
+      rafId = requestAnimationFrame(draw);
+    }
+
+    draw();
+    return () => cancelAnimationFrame(rafId);
+  }, [width, height]); // re-init only if canvas size changes
 
   return (
-    <div
-      ref={containerRef}
+    <canvas
+      ref={canvasRef}
+      width={width}
+      height={height}
       className="staff-renderer"
-      style={{ width, height, background: '#1e1e2e', borderRadius: 8, overflow: 'hidden' }}
+      style={{ borderRadius: 8, display: 'block' }}
     />
   );
 }

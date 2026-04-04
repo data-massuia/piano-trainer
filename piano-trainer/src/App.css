@@ -86,7 +86,15 @@ body { background: var(--bg); min-height: 100vh; }
 .staff-renderer { overflow: hidden; }
 
 /* ─── Virtual Keyboard ─────────────────────────────────────────── */
-.virtual-keyboard { display: block; margin: 0 auto; }
+.virtual-keyboard-wrap {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 4px;
+}
+.virtual-keyboard-wrap::-webkit-scrollbar { height: 4px; }
+.virtual-keyboard-wrap::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
+.virtual-keyboard { display: block; }
 
 /* ─── Countdown ────────────────────────────────────────────────── */
 .countdown {
