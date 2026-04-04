@@ -30,14 +30,54 @@
     "noteCount": 42
   },
   {
+    "id": "hot-cross-buns",
+    "title": "Hot Cross Buns",
+    "artist": "Traditional",
+    "difficulty": "beginner",
+    "midiFile": "hot-cross-buns.mid",
+    "trackIndex": 0,
+    "durationSeconds": 10,
+    "noteCount": 17
+  },
+  {
+    "id": "london-bridge",
+    "title": "London Bridge",
+    "artist": "Traditional",
+    "difficulty": "beginner",
+    "midiFile": "london-bridge.mid",
+    "trackIndex": 0,
+    "durationSeconds": 18,
+    "noteCount": 21
+  },
+  {
+    "id": "happy-birthday",
+    "title": "Happy Birthday",
+    "artist": "Traditional",
+    "difficulty": "beginner",
+    "midiFile": "happy-birthday.mid",
+    "trackIndex": 0,
+    "durationSeconds": 16,
+    "noteCount": 25
+  },
+  {
+    "id": "jingle-bells",
+    "title": "Jingle Bells",
+    "artist": "J. Pierpont",
+    "difficulty": "beginner",
+    "midiFile": "jingle-bells.mid",
+    "trackIndex": 0,
+    "durationSeconds": 38,
+    "noteCount": 48
+  },
+  {
     "id": "fur-elise-opening",
     "title": "Für Elise (Opening)",
     "artist": "Beethoven",
     "difficulty": "intermediate",
     "midiFile": "fur-elise.mid",
     "trackIndex": 0,
-    "durationSeconds": 45,
-    "noteCount": 60
+    "durationSeconds": 25,
+    "noteCount": 27
   },
   {
     "id": "minuet-g-major",
@@ -46,7 +86,47 @@
     "difficulty": "intermediate",
     "midiFile": "minuet-g-major.mid",
     "trackIndex": 0,
-    "durationSeconds": 60,
-    "noteCount": 80
+    "durationSeconds": 30,
+    "noteCount": 30
+  },
+  {
+    "id": "amazing-grace",
+    "title": "Amazing Grace",
+    "artist": "Traditional",
+    "difficulty": "intermediate",
+    "midiFile": "amazing-grace.mid",
+    "trackIndex": 0,
+    "durationSeconds": 35,
+    "noteCount": 28
+  },
+  {
+    "id": "when-the-saints",
+    "title": "When the Saints Go Marching In",
+    "artist": "Traditional",
+    "difficulty": "intermediate",
+    "midiFile": "when-the-saints.mid",
+    "trackIndex": 0,
+    "durationSeconds": 28,
+    "noteCount": 33
+  },
+  {
+    "id": "moonlight-sonata",
+    "title": "Moonlight Sonata (Opening)",
+    "artist": "Beethoven",
+    "difficulty": "advanced",
+    "midiFile": "moonlight-sonata.mid",
+    "trackIndex": 0,
+    "durationSeconds": 50,
+    "noteCount": 25
+  },
+  {
+    "id": "turkish-march",
+    "title": "Turkish March",
+    "artist": "Mozart",
+    "difficulty": "advanced",
+    "midiFile": "turkish-march.mid",
+    "trackIndex": 0,
+    "durationSeconds": 30,
+    "noteCount": 44
   }
 ]

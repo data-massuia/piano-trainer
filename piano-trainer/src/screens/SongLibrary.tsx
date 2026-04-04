@@ -1,4 +1,5 @@
 import type { SongMeta, Difficulty } from '../types/song';
+import { useGameStore } from '../stores/gameStore';
 import songsData from '../assets/songs.json';
 
 const songs = songsData as SongMeta[];
@@ -16,10 +17,28 @@ interface Props {
 }
 
 export function SongLibrary({ onSelectSong }: Props) {
+  const playMode = useGameStore((s) => s.playMode);
+  const setPlayMode = useGameStore((s) => s.setPlayMode);
+
   return (
     <div className="song-library">
       <h1 className="song-library__title">Piano Trainer</h1>
       <p className="song-library__subtitle">Choose a song to play</p>
+
+      <div className="mode-toggle">
+        <button
+          className={`mode-toggle__btn${playMode === 'continuous' ? ' mode-toggle__btn--active' : ''}`}
+          onClick={() => setPlayMode('continuous')}
+        >
+          Play Along
+        </button>
+        <button
+          className={`mode-toggle__btn${playMode === 'practice' ? ' mode-toggle__btn--active' : ''}`}
+          onClick={() => setPlayMode('practice')}
+        >
+          Practice
+        </button>
+      </div>
 
       {DIFFICULTIES.map((difficulty) => {
         const group = songs.filter((s) => s.difficulty === difficulty);

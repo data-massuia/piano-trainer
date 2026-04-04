@@ -11,18 +11,25 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, '../public/midi');
 mkdirSync(OUT, { recursive: true });
 
-// MIDI note numbers
+// Full chromatic MIDI note numbers (octaves 3–5)
 const NOTE = {
-  C4: 60, D4: 62, E4: 64, F4: 65, G4: 67, A4: 69, B4: 71,
-  C5: 72, D5: 74, E5: 76,
-  B3: 59, A3: 57, G3: 55,
+  // Octave 3
+  C3: 48, Cs3: 49, D3: 50, Ds3: 51, E3: 52, F3: 53, Fs3: 54,
+  G3: 55, Gs3: 56, A3: 57, As3: 58, B3: 59,
+  // Octave 4
+  C4: 60, Cs4: 61, D4: 62, Ds4: 63, E4: 64, F4: 65, Fs4: 66,
+  G4: 67, Gs4: 68, A4: 69, As4: 70, B4: 71,
+  // Octave 5
+  C5: 72, Cs5: 73, D5: 74, Ds5: 75, E5: 76, F5: 77, Fs5: 78,
+  G5: 79, Gs5: 80, A5: 81, As5: 82, B5: 83,
 };
 
 const BPM = 120;
 const TICKS_PER_BEAT = 480;
-const QUARTER = TICKS_PER_BEAT;        // 1 beat
-const EIGHTH = TICKS_PER_BEAT / 2;
-const HALF = TICKS_PER_BEAT * 2;
+const WHOLE   = TICKS_PER_BEAT * 4;
+const HALF    = TICKS_PER_BEAT * 2;
+const QUARTER = TICKS_PER_BEAT;
+const EIGHTH  = TICKS_PER_BEAT / 2;
 
 // ── Helpers ──────────────────────────────────────────────────────────
 
@@ -92,7 +99,7 @@ function save(filename, noteSeq) {
 
 // ── Songs ────────────────────────────────────────────────────────────
 
-// Ode to Joy – main theme (32 notes, simplified)
+// Ode to Joy – main theme
 save('ode-to-joy.mid', [
   { note: NOTE.E4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
   { note: NOTE.F4, duration: QUARTER }, { note: NOTE.G4, duration: QUARTER },
@@ -162,39 +169,216 @@ save('twinkle-twinkle.mid', [
 
 // Für Elise – opening (simplified monophonic melody)
 save('fur-elise.mid', [
-  { note: NOTE.E5, duration: EIGHTH }, { note: NOTE['D#5'] ?? 75, duration: EIGHTH },
-  { note: NOTE.E5, duration: EIGHTH }, { note: NOTE['D#5'] ?? 75, duration: EIGHTH },
-  { note: NOTE.E5, duration: EIGHTH }, { note: NOTE.B4, duration: EIGHTH },
-  { note: NOTE.D5, duration: EIGHTH }, { note: NOTE.C5, duration: EIGHTH },
-  { note: NOTE.A4, duration: QUARTER },
-  { note: NOTE.C4, duration: EIGHTH }, { note: NOTE.E4, duration: EIGHTH },
-  { note: NOTE.A4, duration: EIGHTH }, { note: NOTE.B4, duration: QUARTER },
-  { note: NOTE.E4, duration: EIGHTH }, { note: NOTE.G4 + 1, duration: EIGHTH },
-  { note: NOTE.B4, duration: EIGHTH }, { note: NOTE.C5, duration: QUARTER },
-  { note: NOTE.E4, duration: EIGHTH }, { note: NOTE.E5, duration: EIGHTH },
-  { note: NOTE['D#5'] ?? 75, duration: EIGHTH }, { note: NOTE.E5, duration: EIGHTH },
-  { note: NOTE['D#5'] ?? 75, duration: EIGHTH }, { note: NOTE.E5, duration: EIGHTH },
-  { note: NOTE.B4, duration: EIGHTH }, { note: NOTE.D5, duration: EIGHTH },
-  { note: NOTE.C5, duration: EIGHTH }, { note: NOTE.A4, duration: QUARTER },
+  { note: NOTE.E5,  duration: EIGHTH }, { note: NOTE.Ds5, duration: EIGHTH },
+  { note: NOTE.E5,  duration: EIGHTH }, { note: NOTE.Ds5, duration: EIGHTH },
+  { note: NOTE.E5,  duration: EIGHTH }, { note: NOTE.B4,  duration: EIGHTH },
+  { note: NOTE.D5,  duration: EIGHTH }, { note: NOTE.C5,  duration: EIGHTH },
+  { note: NOTE.A4,  duration: QUARTER },
+  { note: NOTE.C4,  duration: EIGHTH }, { note: NOTE.E4,  duration: EIGHTH },
+  { note: NOTE.A4,  duration: EIGHTH }, { note: NOTE.B4,  duration: QUARTER },
+  { note: NOTE.E4,  duration: EIGHTH }, { note: NOTE.Gs4, duration: EIGHTH },
+  { note: NOTE.B4,  duration: EIGHTH }, { note: NOTE.C5,  duration: QUARTER },
+  { note: NOTE.E4,  duration: EIGHTH }, { note: NOTE.E5,  duration: EIGHTH },
+  { note: NOTE.Ds5, duration: EIGHTH }, { note: NOTE.E5,  duration: EIGHTH },
+  { note: NOTE.Ds5, duration: EIGHTH }, { note: NOTE.E5,  duration: EIGHTH },
+  { note: NOTE.B4,  duration: EIGHTH }, { note: NOTE.D5,  duration: EIGHTH },
+  { note: NOTE.C5,  duration: EIGHTH }, { note: NOTE.A4,  duration: QUARTER },
 ]);
 
 // Minuet in G – simplified right-hand melody
 save('minuet-g-major.mid', [
   { note: NOTE.D5, duration: QUARTER }, { note: NOTE.G4, duration: EIGHTH },
-  { note: NOTE.A4, duration: EIGHTH }, { note: NOTE.B4, duration: EIGHTH },
-  { note: NOTE.C5, duration: EIGHTH }, { note: NOTE.D5, duration: QUARTER },
+  { note: NOTE.A4, duration: EIGHTH },  { note: NOTE.B4, duration: EIGHTH },
+  { note: NOTE.C5, duration: EIGHTH },  { note: NOTE.D5, duration: QUARTER },
   { note: NOTE.G4, duration: QUARTER }, { note: NOTE.G4, duration: QUARTER },
   { note: NOTE.E5, duration: QUARTER }, { note: NOTE.C5, duration: EIGHTH },
-  { note: NOTE.D5, duration: EIGHTH }, { note: NOTE.E5, duration: EIGHTH },
-  { note: NOTE.NOTE ?? NOTE.F4, duration: EIGHTH }, { note: NOTE.C5, duration: QUARTER },
+  { note: NOTE.D5, duration: EIGHTH },  { note: NOTE.E5, duration: EIGHTH },
+  { note: NOTE.Fs4, duration: EIGHTH }, { note: NOTE.C5, duration: QUARTER },
   { note: NOTE.G4, duration: QUARTER }, { note: NOTE.G4, duration: QUARTER },
   { note: NOTE.D5, duration: QUARTER }, { note: NOTE.G4, duration: EIGHTH },
-  { note: NOTE.A4, duration: EIGHTH }, { note: NOTE.B4, duration: EIGHTH },
-  { note: NOTE.C5, duration: EIGHTH }, { note: NOTE.D5, duration: QUARTER },
+  { note: NOTE.A4, duration: EIGHTH },  { note: NOTE.B4, duration: EIGHTH },
+  { note: NOTE.C5, duration: EIGHTH },  { note: NOTE.D5, duration: QUARTER },
   { note: NOTE.G4, duration: QUARTER }, { note: NOTE.G4, duration: QUARTER },
   { note: NOTE.C5, duration: QUARTER }, { note: NOTE.D5, duration: EIGHTH },
-  { note: NOTE.C5, duration: EIGHTH }, { note: NOTE.B4, duration: EIGHTH },
-  { note: NOTE.A4, duration: EIGHTH }, { note: NOTE.G4, duration: HALF },
+  { note: NOTE.C5, duration: EIGHTH },  { note: NOTE.B4, duration: EIGHTH },
+  { note: NOTE.A4, duration: EIGHTH },  { note: NOTE.G4, duration: HALF },
+]);
+
+// ── New songs ────────────────────────────────────────────────────────
+
+// Hot Cross Buns
+save('hot-cross-buns.mid', [
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.D4, duration: QUARTER },
+  { note: NOTE.C4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.D4, duration: QUARTER },
+  { note: NOTE.C4, duration: HALF },
+  { note: NOTE.C4, duration: EIGHTH },  { note: NOTE.C4, duration: EIGHTH },
+  { note: NOTE.C4, duration: EIGHTH },  { note: NOTE.C4, duration: EIGHTH },
+  { note: NOTE.D4, duration: EIGHTH },  { note: NOTE.D4, duration: EIGHTH },
+  { note: NOTE.D4, duration: EIGHTH },  { note: NOTE.D4, duration: EIGHTH },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.D4, duration: QUARTER },
+  { note: NOTE.C4, duration: HALF },
+]);
+
+// Jingle Bells – chorus x2
+save('jingle-bells.mid', [
+  // Chorus 1
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.E4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.E4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.G4, duration: QUARTER },
+  { note: NOTE.C4, duration: QUARTER }, { note: NOTE.D4, duration: QUARTER },
+  { note: NOTE.E4, duration: WHOLE },
+  { note: NOTE.F4, duration: QUARTER }, { note: NOTE.F4, duration: QUARTER },
+  { note: NOTE.F4, duration: QUARTER }, { note: NOTE.F4, duration: HALF },
+  { note: NOTE.F4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.E4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.D4, duration: QUARTER },
+  { note: NOTE.D4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.D4, duration: HALF },    { note: NOTE.G4, duration: HALF },
+  // Chorus 2
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.E4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.E4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.G4, duration: QUARTER },
+  { note: NOTE.C4, duration: QUARTER }, { note: NOTE.D4, duration: QUARTER },
+  { note: NOTE.E4, duration: WHOLE },
+  { note: NOTE.F4, duration: QUARTER }, { note: NOTE.F4, duration: QUARTER },
+  { note: NOTE.F4, duration: QUARTER }, { note: NOTE.F4, duration: HALF },
+  { note: NOTE.F4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.E4, duration: HALF },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.G4, duration: QUARTER },
+  { note: NOTE.F4, duration: QUARTER }, { note: NOTE.D4, duration: QUARTER },
+  { note: NOTE.C4, duration: WHOLE },
+]);
+
+// Happy Birthday
+save('happy-birthday.mid', [
+  { note: NOTE.C4,  duration: QUARTER }, { note: NOTE.C4,  duration: EIGHTH },
+  { note: NOTE.D4,  duration: QUARTER }, { note: NOTE.C4,  duration: QUARTER },
+  { note: NOTE.F4,  duration: QUARTER }, { note: NOTE.E4,  duration: HALF },
+  { note: NOTE.C4,  duration: QUARTER }, { note: NOTE.C4,  duration: EIGHTH },
+  { note: NOTE.D4,  duration: QUARTER }, { note: NOTE.C4,  duration: QUARTER },
+  { note: NOTE.G4,  duration: QUARTER }, { note: NOTE.F4,  duration: HALF },
+  { note: NOTE.C4,  duration: QUARTER }, { note: NOTE.C4,  duration: EIGHTH },
+  { note: NOTE.C5,  duration: QUARTER }, { note: NOTE.A4,  duration: QUARTER },
+  { note: NOTE.F4,  duration: QUARTER }, { note: NOTE.E4,  duration: QUARTER },
+  { note: NOTE.D4,  duration: HALF },
+  { note: NOTE.As4, duration: QUARTER }, { note: NOTE.As4, duration: EIGHTH },
+  { note: NOTE.A4,  duration: QUARTER }, { note: NOTE.F4,  duration: QUARTER },
+  { note: NOTE.G4,  duration: QUARTER }, { note: NOTE.F4,  duration: WHOLE },
+]);
+
+// London Bridge
+save('london-bridge.mid', [
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.A4, duration: QUARTER },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.F4, duration: QUARTER },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.F4, duration: QUARTER },
+  { note: NOTE.G4, duration: HALF },
+  { note: NOTE.D4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.F4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.F4, duration: QUARTER },
+  { note: NOTE.G4, duration: HALF },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.A4, duration: QUARTER },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.F4, duration: QUARTER },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.F4, duration: QUARTER },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.D4, duration: QUARTER },
+  { note: NOTE.G4, duration: WHOLE },
+]);
+
+// Amazing Grace (C major)
+save('amazing-grace.mid', [
+  { note: NOTE.C4, duration: QUARTER }, { note: NOTE.E4, duration: HALF },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.G4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.E4, duration: HALF },
+  { note: NOTE.C4, duration: QUARTER }, { note: NOTE.C4, duration: HALF },
+  { note: NOTE.D4, duration: QUARTER }, { note: NOTE.E4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.C4, duration: HALF },
+  { note: NOTE.A3, duration: QUARTER }, { note: NOTE.G3, duration: HALF },
+  { note: NOTE.C4, duration: QUARTER }, { note: NOTE.E4, duration: HALF },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.G4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.G4, duration: HALF },
+  { note: NOTE.A4, duration: QUARTER }, { note: NOTE.A4, duration: HALF },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.E4, duration: HALF },
+  { note: NOTE.C4, duration: QUARTER }, { note: NOTE.E4, duration: HALF },
+  { note: NOTE.D4, duration: QUARTER }, { note: NOTE.C4, duration: WHOLE },
+]);
+
+// When the Saints Go Marching In
+save('when-the-saints.mid', [
+  { note: NOTE.C4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.F4, duration: QUARTER }, { note: NOTE.G4, duration: HALF },
+  { note: NOTE.C4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.F4, duration: QUARTER }, { note: NOTE.G4, duration: HALF },
+  { note: NOTE.C4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.F4, duration: QUARTER }, { note: NOTE.G4, duration: QUARTER },
+  { note: NOTE.E4, duration: HALF },
+  { note: NOTE.C4, duration: QUARTER }, { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.D4, duration: QUARTER }, { note: NOTE.C4, duration: HALF },
+  { note: NOTE.E4, duration: HALF },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.G4, duration: QUARTER },
+  { note: NOTE.G4, duration: HALF },    { note: NOTE.E4, duration: QUARTER },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.A4, duration: HALF },
+  { note: NOTE.G4, duration: QUARTER },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.G4, duration: QUARTER },
+  { note: NOTE.G4, duration: QUARTER }, { note: NOTE.F4, duration: HALF },
+  { note: NOTE.E4, duration: QUARTER }, { note: NOTE.C4, duration: QUARTER },
+  { note: NOTE.D4, duration: QUARTER }, { note: NOTE.C4, duration: HALF },
+]);
+
+// Moonlight Sonata – simplified melody (Adagio sostenuto, C# minor)
+// Uses HALF notes for a slow, expressive feel at BPM 120
+save('moonlight-sonata.mid', [
+  { note: NOTE.Cs5, duration: HALF },  { note: NOTE.As4, duration: HALF },
+  { note: NOTE.Gs4, duration: HALF },  { note: NOTE.Fs4, duration: HALF },
+  { note: NOTE.E4,  duration: WHOLE },
+  { note: NOTE.Cs4, duration: HALF },  { note: NOTE.E4,  duration: HALF },
+  { note: NOTE.Ds4, duration: HALF },  { note: NOTE.B3,  duration: HALF },
+  { note: NOTE.Cs4, duration: WHOLE },
+  { note: NOTE.Cs5, duration: HALF },  { note: NOTE.As4, duration: HALF },
+  { note: NOTE.Gs4, duration: HALF },  { note: NOTE.Fs4, duration: HALF },
+  { note: NOTE.E4,  duration: WHOLE },
+  { note: NOTE.As4, duration: HALF },  { note: NOTE.Cs5, duration: HALF },
+  { note: NOTE.Ds5, duration: HALF },  { note: NOTE.Cs5, duration: HALF },
+  { note: NOTE.B4,  duration: WHOLE },
+  { note: NOTE.Gs4, duration: HALF },  { note: NOTE.B4,  duration: HALF },
+  { note: NOTE.Cs5, duration: HALF },  { note: NOTE.As4, duration: HALF },
+  { note: NOTE.Gs4, duration: WHOLE },
+]);
+
+// Turkish March – simplified melody (A minor)
+save('turkish-march.mid', [
+  // Theme A
+  { note: NOTE.A4,  duration: EIGHTH }, { note: NOTE.B4,  duration: EIGHTH },
+  { note: NOTE.C5,  duration: QUARTER },
+  { note: NOTE.E4,  duration: EIGHTH }, { note: NOTE.F4,  duration: EIGHTH },
+  { note: NOTE.A4,  duration: QUARTER }, { note: NOTE.G4,  duration: EIGHTH },
+  { note: NOTE.F4,  duration: EIGHTH }, { note: NOTE.E4,  duration: QUARTER },
+  { note: NOTE.A4,  duration: EIGHTH }, { note: NOTE.B4,  duration: EIGHTH },
+  { note: NOTE.C5,  duration: EIGHTH }, { note: NOTE.D5,  duration: EIGHTH },
+  { note: NOTE.E5,  duration: QUARTER },
+  { note: NOTE.A5,  duration: QUARTER }, { note: NOTE.Gs5, duration: QUARTER },
+  { note: NOTE.A5,  duration: HALF },
+  // Theme B
+  { note: NOTE.A5,  duration: QUARTER }, { note: NOTE.A5,  duration: QUARTER },
+  { note: NOTE.A5,  duration: QUARTER }, { note: NOTE.B5,  duration: QUARTER },
+  { note: NOTE.A5,  duration: QUARTER }, { note: NOTE.Gs5, duration: QUARTER },
+  { note: NOTE.A5,  duration: QUARTER },
+  { note: NOTE.E5,  duration: QUARTER }, { note: NOTE.Ds5, duration: QUARTER },
+  { note: NOTE.E5,  duration: HALF },
+  // Theme A repeat
+  { note: NOTE.A4,  duration: EIGHTH }, { note: NOTE.B4,  duration: EIGHTH },
+  { note: NOTE.C5,  duration: QUARTER },
+  { note: NOTE.E4,  duration: EIGHTH }, { note: NOTE.F4,  duration: EIGHTH },
+  { note: NOTE.A4,  duration: QUARTER }, { note: NOTE.G4,  duration: EIGHTH },
+  { note: NOTE.F4,  duration: EIGHTH }, { note: NOTE.E4,  duration: QUARTER },
+  { note: NOTE.A4,  duration: EIGHTH }, { note: NOTE.B4,  duration: EIGHTH },
+  { note: NOTE.C5,  duration: EIGHTH }, { note: NOTE.D5,  duration: EIGHTH },
+  { note: NOTE.E5,  duration: QUARTER },
+  { note: NOTE.A5,  duration: QUARTER }, { note: NOTE.Gs5, duration: QUARTER },
+  { note: NOTE.A5,  duration: WHOLE },
 ]);
 
 console.log('Done.');

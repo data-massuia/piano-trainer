@@ -30,15 +30,22 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
     finishGame,
     resetGame,
     updateScoredNotes,
+    playMode,
+    waitingForNote,
+    setWaitingForNote,
   } = useGameStore();
 
   const notesRef = useRef<NoteEvent[]>([]);
   const scoredRef = useRef<ScoredNote[]>([]);
+  const nextPendingIdxRef = useRef<number>(0);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  // Keep scoredRef in sync
+  // Keep scoredRef in sync and update nextPendingIdxRef
   useEffect(() => {
     scoredRef.current = scoredNotes;
+    // Sync nextPendingIdxRef to the first note that hasn't been scored yet
+    const firstPending = scoredNotes.findIndex((sn) => sn.result === 'pending');
+    nextPendingIdxRef.current = firstPending === -1 ? scoredNotes.length : firstPending;
   }, [scoredNotes]);
 
   const handleFinished = useCallback(() => {
@@ -101,17 +108,67 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
     return () => { cancelled = true; };
   }, [currentSong]);
 
+  // Watch elapsed time to trigger wait-for-note in practice mode
+  useEffect(() => {
+    if (playMode !== 'practice' || gameState !== 'playing') return;
+
+    const idx = nextPendingIdxRef.current;
+    const notes = notesRef.current;
+    if (idx >= notes.length) return;
+
+    const nextNote = notes[idx];
+    // If we've reached or passed the note's timestamp and still haven't frozen, freeze now
+    if (elapsedSeconds >= nextNote.time && !waitingForNote) {
+      setWaitingForNote(true);
+    }
+  }, [elapsedSeconds, playMode, gameState, waitingForNote, setWaitingForNote]);
+
   // Match incoming notes against scored notes
   useEffect(() => {
     if (!lastNote || gameState !== 'playing') return;
 
+    if (playMode === 'practice') {
+      const idx = nextPendingIdxRef.current;
+      const notes = notesRef.current;
+      if (idx >= notes.length) return;
+
+      const nextNote = notes[idx];
+      const timeUntilNote = nextNote.time - elapsedSeconds;
+
+      if (waitingForNote) {
+        // Clock is frozen — score this note now (hit or wrong) and resume
+        const updated = scoredRef.current.map((sn, i) => {
+          if (i !== idx) return sn;
+          const isHit = sn.expected.name === lastNote.note;
+          return { ...sn, result: (isHit ? 'hit' : 'wrong') as ScoredNote['result'] };
+        });
+        scoredRef.current = updated;
+        updateScoredNotes(updated);
+        setWaitingForNote(false);
+        // nextPendingIdxRef will advance via the scoredNotes sync useEffect above
+      } else if (timeUntilNote > 0 && timeUntilNote <= 0.4) {
+        // Early tolerance: correct note played within 400ms before it's due
+        if (nextNote.name === lastNote.note) {
+          const updated = scoredRef.current.map((sn, i) => {
+            if (i !== idx) return sn;
+            return { ...sn, result: 'hit' as ScoredNote['result'] };
+          });
+          scoredRef.current = updated;
+          updateScoredNotes(updated);
+          // Don't freeze — let clock continue naturally
+        }
+      }
+      return;
+    }
+
+    // Continuous mode: existing logic unchanged
     const updated = scoredRef.current.map((sn) =>
       matchNote(sn, lastNote.note, elapsedSeconds)
     );
     const withMisses = markMissedNotes(updated, elapsedSeconds);
     scoredRef.current = withMisses;
     updateScoredNotes(withMisses);
-  }, [lastNote, gameState, elapsedSeconds]);
+  }, [lastNote, gameState, elapsedSeconds, playMode, waitingForNote, setWaitingForNote, updateScoredNotes]);
 
   // Start audio when countdown finishes
   const onCountdownFinished = useCallback(async () => {
@@ -189,6 +246,7 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
         notes={notesRef.current}
         scoredNotes={scoredNotes}
         currentTimeSec={elapsedSeconds}
+        waitingNoteIndex={waitingForNote ? nextPendingIdxRef.current : null}
       />
 
       <VirtualKeyboard

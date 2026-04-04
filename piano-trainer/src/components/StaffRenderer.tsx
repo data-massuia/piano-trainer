@@ -5,6 +5,7 @@ interface Props {
   notes: NoteEvent[];
   scoredNotes: ScoredNote[];
   currentTimeSec: number;
+  waitingNoteIndex?: number | null;
   width?: number;
   height?: number;
 }
@@ -42,6 +43,7 @@ export function StaffRenderer({
   notes,
   scoredNotes,
   currentTimeSec,
+  waitingNoteIndex = null,
   width = 640,
   height = 160,
 }: Props) {
@@ -51,10 +53,12 @@ export function StaffRenderer({
   const timeRef = useRef(currentTimeSec);
   const notesRef = useRef(notes);
   const scoredRef = useRef(scoredNotes);
+  const waitingNoteRef = useRef(waitingNoteIndex);
 
   useEffect(() => { timeRef.current = currentTimeSec; }, [currentTimeSec]);
   useEffect(() => { notesRef.current = notes; }, [notes]);
   useEffect(() => { scoredRef.current = scoredNotes; }, [scoredNotes]);
+  useEffect(() => { waitingNoteRef.current = waitingNoteIndex; }, [waitingNoteIndex]);
 
   // Start the RAF render loop once
   useEffect(() => {
@@ -103,6 +107,7 @@ export function StaffRenderer({
       const t = timeRef.current;
       const allNotes = notesRef.current;
       const scored = scoredRef.current;
+      const waitingIdx = waitingNoteRef.current;
 
       // ── Background ────────────────────────────────────────────────
       ctx.fillStyle = '#1a1a2e';
@@ -190,6 +195,17 @@ export function StaffRenderer({
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.ellipse(x, y, NOTE_RX + 4, NOTE_RY + 4, -0.25, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Pulsing ring when this note is the one being waited on (practice mode)
+        if (waitingIdx !== null && i === waitingIdx) {
+          const pulse = Math.sin(performance.now() / 200) * 0.5 + 0.5;
+          const alpha = 0.5 + pulse * 0.5;
+          ctx.strokeStyle = `rgba(148, 197, 253, ${alpha})`;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.ellipse(x, y, NOTE_RX + 8, NOTE_RY + 8, -0.25, 0, Math.PI * 2);
           ctx.stroke();
         }
       });

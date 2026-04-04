@@ -8,6 +8,8 @@ interface GameStore {
   scoredNotes: ScoredNote[];
   currentScore: Score | null;
   elapsedSeconds: number;
+  playMode: 'continuous' | 'practice';
+  waitingForNote: boolean;
 
   // Actions
   selectSong: (song: SongMeta) => void;
@@ -19,6 +21,8 @@ interface GameStore {
   resetGame: () => void;
   updateScoredNotes: (notes: ScoredNote[]) => void;
   setElapsed: (seconds: number) => void;
+  setPlayMode: (mode: 'continuous' | 'practice') => void;
+  setWaitingForNote: (waiting: boolean) => void;
 }
 
 export const useGameStore = create<GameStore>((set) => ({
@@ -27,6 +31,8 @@ export const useGameStore = create<GameStore>((set) => ({
   scoredNotes: [],
   currentScore: null,
   elapsedSeconds: 0,
+  playMode: 'continuous',
+  waitingForNote: false,
 
   selectSong: (song) =>
     set({ currentSong: song, gameState: 'loading', scoredNotes: [], currentScore: null, elapsedSeconds: 0 }),
@@ -42,9 +48,13 @@ export const useGameStore = create<GameStore>((set) => ({
   finishGame: (score) => set({ gameState: 'finished', currentScore: score }),
 
   resetGame: () =>
-    set({ gameState: 'loading', scoredNotes: [], currentScore: null, elapsedSeconds: 0 }),
+    set({ gameState: 'loading', scoredNotes: [], currentScore: null, elapsedSeconds: 0, waitingForNote: false }),
 
   updateScoredNotes: (notes) => set({ scoredNotes: notes }),
 
   setElapsed: (seconds) => set({ elapsedSeconds: seconds }),
+
+  setPlayMode: (mode) => set({ playMode: mode }),
+
+  setWaitingForNote: (waiting) => set({ waitingForNote: waiting }),
 }));
