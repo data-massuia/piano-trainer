@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ode-to-joy",
+    "title": "Ode to Joy",
+    "artist": "Beethoven",
+    "difficulty": "beginner",
+    "midiFile": "ode-to-joy.mid",
+    "trackIndex": 0,
+    "durationSeconds": 30,
+    "noteCount": 32
+  },
+  {
+    "id": "mary-had-a-little-lamb",
+    "title": "Mary Had a Little Lamb",
+    "artist": "Traditional",
+    "difficulty": "beginner",
+    "midiFile": "mary-had-a-little-lamb.mid",
+    "trackIndex": 0,
+    "durationSeconds": 20,
+    "noteCount": 26
+  },
+  {
+    "id": "twinkle-twinkle",
+    "title": "Twinkle Twinkle Little Star",
+    "artist": "Traditional",
+    "difficulty": "beginner",
+    "midiFile": "twinkle-twinkle.mid",
+    "trackIndex": 0,
+    "durationSeconds": 28,
+    "noteCount": 42
+  },
+  {
+    "id": "fur-elise-opening",
+    "title": "Für Elise (Opening)",
+    "artist": "Beethoven",
+    "difficulty": "intermediate",
+    "midiFile": "fur-elise.mid",
+    "trackIndex": 0,
+    "durationSeconds": 45,
+    "noteCount": 60
+  },
+  {
+    "id": "minuet-g-major",
+    "title": "Minuet in G Major",
+    "artist": "Bach",
+    "difficulty": "intermediate",
+    "midiFile": "minuet-g-major.mid",
+    "trackIndex": 0,
+    "durationSeconds": 60,
+    "noteCount": 80
+  }
+]
