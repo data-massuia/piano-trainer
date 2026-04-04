@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Factory } from 'vexflow';
+import { Renderer, Stave, StaveNote, Voice, Formatter, Accidental } from 'vexflow';
 import type { NoteEvent, ScoredNote } from '../types/song';
 
 interface Props {
@@ -11,112 +11,115 @@ interface Props {
 }
 
 const NOTES_PER_MEASURE = 4;
-const MEASURE_WIDTH = 200;
-const STAFF_TOP = 40;
 const VISIBLE_MEASURES = 3;
+const STAVE_WIDTH = 200;
+const STAVE_X = 10;
+const STAVE_Y = 20;
 
-/** Convert note name like "C4", "F#3" to VexFlow key format "c/4", "f#/3" */
-function noteNameToVexKey(name: string): string {
-  const match = name.match(/^([A-Ga-g][#b]?)(\d+)$/);
-  if (!match) return 'c/4';
-  const [, pitch, octave] = match;
-  return `${pitch.toLowerCase()}/${octave}`;
-}
-
-/** Map note result to a color */
 function resultColor(result: ScoredNote['result']): string {
   switch (result) {
     case 'hit':     return '#4ade80';
     case 'wrong':   return '#f87171';
     case 'miss':    return '#94a3b8';
-    case 'pending': return '#ffffff';
     default:        return '#ffffff';
   }
 }
 
-function clearContainer(el: HTMLElement) {
-  while (el.firstChild) {
-    el.removeChild(el.firstChild);
-  }
+/** Convert note name like "C4", "F#3" to VexFlow key "c/4", "f#/3" */
+function toVexKey(name: string): string {
+  const m = name.match(/^([A-Ga-g][#b]?)(\d+)$/);
+  if (!m) return 'c/4';
+  return `${m[1].toLowerCase()}/${m[2]}`;
+}
+
+function clearEl(el: HTMLElement) {
+  while (el.firstChild) el.removeChild(el.firstChild);
 }
 
 export function StaffRenderer({
   notes,
   scoredNotes,
   currentTimeSec,
-  width = VISIBLE_MEASURES * MEASURE_WIDTH + 60,
-  height = 160,
+  width = VISIBLE_MEASURES * STAVE_WIDTH + STAVE_X * 2,
+  height = 140,
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container) return;
-    clearContainer(container);
+    if (!container || notes.length === 0) return;
 
-    if (notes.length === 0) return;
+    clearEl(container);
 
-    // Determine which note is current
-    const approxNoteIndex = notes.findIndex((n) => n.time > currentTimeSec);
-    const currentNoteIdx = approxNoteIndex === -1 ? notes.length - 1 : approxNoteIndex;
-    const startMeasure = Math.max(0, Math.floor(currentNoteIdx / NOTES_PER_MEASURE) - 1);
+    try {
+      const renderer = new Renderer(container, Renderer.Backends.SVG);
+      renderer.resize(width, height);
+      const ctx = renderer.getContext();
+      ctx.setFillStyle('#ffffff');
+      ctx.setStrokeStyle('#ffffff');
 
-    const vf = new Factory({
-      renderer: { elementId: container.id, width, height },
-    });
+      // Which note are we on?
+      const curIdx = notes.findIndex(n => n.time > currentTimeSec);
+      const currentNoteIdx = curIdx === -1 ? notes.length - 1 : curIdx;
+      const startMeasure = Math.max(0, Math.floor(currentNoteIdx / NOTES_PER_MEASURE) - 1);
+      const startNoteIdx = startMeasure * NOTES_PER_MEASURE;
 
-    const score = vf.EasyScore();
-    const system = vf.System({ width: width - 20, x: 10, y: STAFF_TOP });
+      let xOffset = STAVE_X;
+      for (let m = 0; m < VISIBLE_MEASURES; m++) {
+        const sliceStart = startNoteIdx + m * NOTES_PER_MEASURE;
+        const sliceEnd = sliceStart + NOTES_PER_MEASURE;
+        const measureNotes = notes.slice(sliceStart, sliceEnd);
+        if (measureNotes.length === 0) break;
 
-    // Collect notes for visible measures
-    const startNoteIdx = startMeasure * NOTES_PER_MEASURE;
-    const endNoteIdx = Math.min(notes.length, startNoteIdx + VISIBLE_MEASURES * NOTES_PER_MEASURE);
-    const visibleNotes = notes.slice(startNoteIdx, endNoteIdx);
+        // Pad to 4 notes with rests if needed
+        while (measureNotes.length < NOTES_PER_MEASURE) {
+          measureNotes.push({ ...measureNotes[measureNotes.length - 1], midi: -1, name: 'r' });
+        }
 
-    if (visibleNotes.length === 0) return;
+        const stave = new Stave(xOffset, STAVE_Y, STAVE_WIDTH);
+        if (m === 0) stave.addClef('treble').addTimeSignature('4/4');
+        stave.setContext(ctx).draw();
 
-    // Group into measures of NOTES_PER_MEASURE
-    const measures: NoteEvent[][] = [];
-    for (let i = 0; i < visibleNotes.length; i += NOTES_PER_MEASURE) {
-      measures.push(visibleNotes.slice(i, i + NOTES_PER_MEASURE));
+        const vfNotes = measureNotes.map((n, i) => {
+          const globalIdx = sliceStart + i;
+          const color = globalIdx < scoredNotes.length ? resultColor(scoredNotes[globalIdx].result) : '#ffffff';
+
+          if (n.name === 'r') {
+            const rest = new StaveNote({ keys: ['b/4'], duration: 'qr' });
+            rest.setStyle({ fillStyle: '#555', strokeStyle: '#555' });
+            return rest;
+          }
+
+          const key = toVexKey(n.name);
+          const sn = new StaveNote({ keys: [key], duration: 'q' });
+          sn.setStyle({ fillStyle: color, strokeStyle: color });
+
+          // Add accidental if needed
+          if (key.includes('#')) sn.addModifier(new Accidental('#'), 0);
+          else if (key.includes('b')) sn.addModifier(new Accidental('b'), 0);
+
+          return sn;
+        });
+
+        const voice = new Voice({ numBeats: 4, beatValue: 4 }).setStrict(false);
+        voice.addTickables(vfNotes);
+        new Formatter().joinVoices([voice]).format([voice], STAVE_WIDTH - 40);
+        voice.draw(ctx, stave);
+
+        xOffset += STAVE_WIDTH;
+      }
+    } catch (err) {
+      console.error('StaffRenderer error:', err);
     }
 
-    measures.forEach((measure) => {
-      const noteStrings = measure.map((n) => {
-        const key = noteNameToVexKey(n.name);
-        return `${key}/q`;
-      });
-
-      try {
-        const voice = score.voice(score.notes(noteStrings.join(', ')));
-        system.addStave({ voices: [voice] }).addClef('treble').addTimeSignature('4/4');
-      } catch {
-        // skip malformed measures
-      }
-    });
-
-    vf.draw();
-
-    // Color notes by result
-    const svgNoteHeads = container.querySelectorAll('.vf-notehead path, .vf-notehead use');
-    svgNoteHeads.forEach((el, i) => {
-      const noteIdx = startNoteIdx + i;
-      if (noteIdx < scoredNotes.length) {
-        (el as SVGElement).style.fill = resultColor(scoredNotes[noteIdx].result);
-      }
-    });
-
-    return () => {
-      clearContainer(container);
-    };
+    return () => { clearEl(container); };
   }, [notes, scoredNotes, currentTimeSec, width, height]);
 
   return (
     <div
-      id="staff-renderer-container"
       ref={containerRef}
       className="staff-renderer"
-      style={{ width, height, background: '#1e1e2e', borderRadius: 8 }}
+      style={{ width, height, background: '#1e1e2e', borderRadius: 8, overflow: 'hidden' }}
     />
   );
 }
