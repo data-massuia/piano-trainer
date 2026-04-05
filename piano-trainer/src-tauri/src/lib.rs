@@ -15,6 +15,12 @@ fn start_listening(app: AppHandle, state: State<'_, AudioState>) -> Result<(), S
     let app_handle = app.clone();
 
     let capture = AudioCapture::start(move |samples, sample_rate| {
+        // Compute RMS amplitude and emit as audio-level event
+        if !samples.is_empty() {
+            let rms = (samples.iter().map(|s| s * s).sum::<f32>() / samples.len() as f32).sqrt();
+            let _ = app_handle.emit("audio-level", serde_json::json!({ "level": rms }));
+        }
+
         if let Some((freq, confidence)) = detect_pitch(&samples, sample_rate) {
             let midi = freq_to_midi(freq);
             let note = midi_to_name(midi);

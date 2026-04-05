@@ -8,7 +8,8 @@
     "trackIndex": 0,
     "durationSeconds": 30,
     "noteCount": 32,
-    "bpm": 120
+    "bpm": 120,
+    "order": 1
   },
   {
     "id": "mary-had-a-little-lamb",
@@ -19,18 +20,8 @@
     "trackIndex": 0,
     "durationSeconds": 20,
     "noteCount": 26,
-    "bpm": 120
-  },
-  {
-    "id": "twinkle-twinkle",
-    "title": "Twinkle Twinkle Little Star",
-    "artist": "Traditional",
-    "difficulty": "beginner",
-    "midiFile": "twinkle-twinkle.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 42,
-    "bpm": 120
+    "bpm": 120,
+    "order": 2
   },
   {
     "id": "hot-cross-buns",
@@ -41,18 +32,20 @@
     "trackIndex": 0,
     "durationSeconds": 10,
     "noteCount": 17,
-    "bpm": 120
+    "bpm": 120,
+    "order": 3
   },
   {
-    "id": "london-bridge",
-    "title": "London Bridge",
+    "id": "twinkle-twinkle",
+    "title": "Twinkle Twinkle Little Star",
     "artist": "Traditional",
     "difficulty": "beginner",
-    "midiFile": "london-bridge.mid",
+    "midiFile": "twinkle-twinkle.mid",
     "trackIndex": 0,
-    "durationSeconds": 18,
-    "noteCount": 21,
-    "bpm": 120
+    "durationSeconds": 28,
+    "noteCount": 42,
+    "bpm": 120,
+    "order": 4
   },
   {
     "id": "happy-birthday",
@@ -63,7 +56,20 @@
     "trackIndex": 0,
     "durationSeconds": 16,
     "noteCount": 25,
-    "bpm": 120
+    "bpm": 120,
+    "order": 5
+  },
+  {
+    "id": "london-bridge",
+    "title": "London Bridge",
+    "artist": "Traditional",
+    "difficulty": "beginner",
+    "midiFile": "london-bridge.mid",
+    "trackIndex": 0,
+    "durationSeconds": 18,
+    "noteCount": 21,
+    "bpm": 120,
+    "order": 6
   },
   {
     "id": "jingle-bells",
@@ -74,7 +80,8 @@
     "trackIndex": 0,
     "durationSeconds": 38,
     "noteCount": 48,
-    "bpm": 120
+    "bpm": 120,
+    "order": 7
   },
   {
     "id": "fur-elise-opening",
@@ -85,18 +92,8 @@
     "trackIndex": 0,
     "durationSeconds": 25,
     "noteCount": 27,
-    "bpm": 120
-  },
-  {
-    "id": "minuet-g-major",
-    "title": "Minuet in G Major",
-    "artist": "Bach",
-    "difficulty": "intermediate",
-    "midiFile": "minuet-g-major.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 30,
-    "bpm": 120
+    "bpm": 120,
+    "order": 8
   },
   {
     "id": "amazing-grace",
@@ -107,7 +104,20 @@
     "trackIndex": 0,
     "durationSeconds": 35,
     "noteCount": 28,
-    "bpm": 120
+    "bpm": 120,
+    "order": 9
+  },
+  {
+    "id": "minuet-g-major",
+    "title": "Minuet in G Major",
+    "artist": "Bach",
+    "difficulty": "intermediate",
+    "midiFile": "minuet-g-major.mid",
+    "trackIndex": 0,
+    "durationSeconds": 30,
+    "noteCount": 30,
+    "bpm": 120,
+    "order": 10
   },
   {
     "id": "when-the-saints",
@@ -118,7 +128,8 @@
     "trackIndex": 0,
     "durationSeconds": 28,
     "noteCount": 33,
-    "bpm": 120
+    "bpm": 120,
+    "order": 11
   },
   {
     "id": "moonlight-sonata",
@@ -129,7 +140,8 @@
     "trackIndex": 0,
     "durationSeconds": 50,
     "noteCount": 25,
-    "bpm": 120
+    "bpm": 120,
+    "order": 12
   },
   {
     "id": "turkish-march",
@@ -140,6 +152,7 @@
     "trackIndex": 0,
     "durationSeconds": 30,
     "noteCount": 44,
-    "bpm": 120
+    "bpm": 120,
+    "order": 13
   }
 ]

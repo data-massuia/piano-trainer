@@ -54,8 +54,8 @@ body { background: var(--bg); min-height: 100vh; }
 
 /* ─── Song Library ─────────────────────────────────────────────── */
 .song-library { width: 100%; max-width: 560px; }
-.song-library__title { font-size: 2rem; font-weight: 800; text-align: center; margin-bottom: 0.25rem; }
-.song-library__subtitle { text-align: center; color: var(--text-muted); margin-bottom: 2rem; }
+.song-library__title { font-size: 2rem; font-weight: 800; text-align: left; margin-bottom: 0.25rem; }
+.song-library__subtitle { text-align: left; color: var(--text-muted); margin-bottom: 1.2rem; }
 .song-library__group { margin-bottom: 2rem; }
 .song-library__group-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.75rem; }
 .song-library__list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
@@ -76,6 +76,12 @@ body { background: var(--bg); min-height: 100vh; }
 .mic-onboarding__status--ok { color: var(--hit); }
 .mic-onboarding__status--error { color: var(--wrong); }
 .mic-onboarding__hint { color: var(--text-muted); font-size: 0.9rem; }
+
+/* ─── Level Meter ──────────────────────────────────────────────── */
+.level-meter { display: flex; flex-direction: column; gap: 0.4rem; width: 100%; }
+.level-meter__label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.level-meter__bar { width: 100%; height: 12px; background: var(--surface2); border-radius: 6px; overflow: hidden; }
+.level-meter__fill { height: 100%; border-radius: 6px; transition: width 80ms ease-out, background 80ms ease-out; }
 
 /* ─── Play Along ───────────────────────────────────────────────── */
 .play-along { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 1.2rem; }
@@ -226,6 +232,157 @@ body { background: var(--bg); min-height: 100vh; }
 .song-badge--b { color: #60a5fa; background: rgba(96, 165, 250, 0.12); }
 .song-badge--c { color: #fb923c; background: rgba(251, 146, 60, 0.12); }
 .song-badge--d { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+
+/* ─── Song Library Header ─────────────────────────────────────── */
+.song-library__header { margin-bottom: 0; }
+.song-library__header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+.song-library__settings-btn {
+  font-size: 1.4rem;
+  padding: 0.3rem 0.5rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+/* Override title/subtitle alignment for header layout */
+.song-library__header .song-library__title { text-align: left; margin-bottom: 0.25rem; }
+.song-library__header .song-library__subtitle { text-align: left; margin-bottom: 1.2rem; }
+
+/* ─── Group header with progress ─────────────────────────────── */
+.song-library__group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+.song-library__group-progress {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.song-library__song-title--locked {
+  font-size: 1.1rem;
+}
+
+/* ─── Settings Overlay ────────────────────────────────────────── */
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.settings-card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border: 1px solid var(--surface2);
+}
+.settings-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.settings-card__title {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.settings-card__close {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+.settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.settings-row__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.settings-row__control {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.settings-row__slider {
+  flex: 1;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.settings-row__value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 4rem;
+  text-align: right;
+}
+
+/* ─── Song Search ─────────────────────────────────────────────── */
+.song-search {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--surface2);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  margin-bottom: 0.75rem;
+  transition: border-color 0.15s;
+}
+.song-search::placeholder { color: var(--text-muted); }
+.song-search:focus { border-color: var(--accent); }
+
+/* ─── Filter Chips ────────────────────────────────────────────── */
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+.filter-chip {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--surface2);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.filter-chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.filter-chip--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ─── No Results ──────────────────────────────────────────────── */
+.song-library__no-results {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 2rem 0;
+}
 
 /* ─── Score HUD ────────────────────────────────────────────────── */
 .score-hud {

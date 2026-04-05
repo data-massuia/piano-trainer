@@ -1,7 +1,5 @@
 import type { ScoredNote } from '../types/song';
-
-/** Timing tolerance: 300ms window centered on note time (150ms each side) */
-export const TIMING_TOLERANCE_MS = 150;
+import { useSettingsStore } from '../stores/settingsStore';
 
 export function matchNote(
   scoredNote: ScoredNote,
@@ -12,7 +10,8 @@ export function matchNote(
     return scoredNote;
   }
 
-  const toleranceSec = TIMING_TOLERANCE_MS / 1000;
+  const timingToleranceMs = useSettingsStore.getState().timingToleranceMs;
+  const toleranceSec = timingToleranceMs / 1000;
   const noteTime = scoredNote.expected.time;
   const windowStart = noteTime - toleranceSec;
   const windowEnd = noteTime + toleranceSec;
@@ -32,7 +31,8 @@ export function markMissedNotes(
   scoredNotes: ScoredNote[],
   currentTimeSec: number
 ): ScoredNote[] {
-  const toleranceSec = TIMING_TOLERANCE_MS / 1000;
+  const timingToleranceMs = useSettingsStore.getState().timingToleranceMs;
+  const toleranceSec = timingToleranceMs / 1000;
 
   return scoredNotes.map((sn) => {
     if (sn.result !== 'pending') return sn;

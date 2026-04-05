@@ -1,6 +1,7 @@
 import { useCallback, useRef } from 'react';
 import * as Tone from 'tone';
 import type { NoteEvent } from '../types/song';
+import { useSettingsStore } from '../stores/settingsStore';
 
 interface PlaybackControls {
   start: (notes: NoteEvent[], bpm: number) => Promise<void>;
@@ -34,10 +35,12 @@ export function useAudioPlayback(onFinished: () => void): PlaybackControls {
       stop();
 
       if (!synthRef.current) {
+        const volume = useSettingsStore.getState().volume;
         synthRef.current = new Tone.Synth({
           oscillator: { type: 'triangle' },
           envelope: { attack: 0.02, decay: 0.1, sustain: 0.5, release: 0.5 },
         }).toDestination();
+        synthRef.current.volume.value = Tone.gainToDb(volume);
       }
 
       const transport = Tone.getTransport();

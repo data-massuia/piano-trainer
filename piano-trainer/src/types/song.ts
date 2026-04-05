@@ -10,6 +10,7 @@ export interface SongMeta {
   durationSeconds: number;
   noteCount: number;
   bpm?: number;
+  order: number;
 }
 
 export interface NoteEvent {
