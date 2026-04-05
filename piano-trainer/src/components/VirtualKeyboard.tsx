@@ -56,6 +56,7 @@ const STATE_COLOR: Record<KeyState, { white: string; black: string }> = {
 interface Props {
   activeNote: string | null;
   expectedNote: string | null;
+  waitingForNote?: boolean;
 }
 
 function parseNoteName(note: string): string {
@@ -64,7 +65,7 @@ function parseNoteName(note: string): string {
   return m[1] + m[2];
 }
 
-export function VirtualKeyboard({ activeNote, expectedNote }: Props) {
+export function VirtualKeyboard({ activeNote, expectedNote, waitingForNote = false }: Props) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const activeMidi = activeNote ? noteNameToMidi(activeNote) : null;
   const expectedMidi = expectedNote ? noteNameToMidi(expectedNote) : null;
@@ -97,13 +98,15 @@ export function VirtualKeyboard({ activeNote, expectedNote }: Props) {
   const expectedKey = expectedMidi !== null ? KEYS.find(k => k.midi === expectedMidi) : undefined;
   const expectedLabel = expectedNote ? parseNoteName(expectedNote) : '';
 
+  const arrowOffset = waitingForNote ? 20 : 0;
+
   return (
     <div className="virtual-keyboard-wrap" ref={wrapperRef}>
       <svg
         className="virtual-keyboard"
         width={TOTAL_WIDTH}
-        height={WHITE_H}
-        viewBox={`0 0 ${TOTAL_WIDTH} ${WHITE_H}`}
+        height={WHITE_H + arrowOffset}
+        viewBox={`0 ${-arrowOffset} ${TOTAL_WIDTH} ${WHITE_H + arrowOffset}`}
       >
         {/* White keys first (render below black) */}
         {whiteKeys.map(key => {
@@ -140,6 +143,18 @@ export function VirtualKeyboard({ activeNote, expectedNote }: Props) {
             />
           );
         })}
+
+        {/* Bouncing arrow above expected key in practice mode */}
+        {waitingForNote && expectedKey && (
+          <text
+            className="key-bounce-arrow"
+            x={expectedKey.isBlack ? expectedKey.x + BLACK_W / 2 : expectedKey.x + WHITE_W / 2}
+            y={-8}
+            textAnchor="middle"
+          >
+            ▼
+          </text>
+        )}
 
         {/* Pulsing glow overlay + note label on expected key */}
         {expectedKey && (

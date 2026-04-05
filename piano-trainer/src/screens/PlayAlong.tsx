@@ -34,6 +34,8 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
     playMode,
     waitingForNote,
     setWaitingForNote,
+    showNoteNames,
+    toggleNoteNames,
   } = useGameStore();
 
   const notesRef = useRef<NoteEvent[]>([]);
@@ -241,9 +243,19 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
     <div className="play-along">
       <header className="play-along__header">
         <span className="play-along__song-title">{currentSong.title}</span>
-        <button className="btn btn--icon" onClick={handlePause} title="Pause (Space)">
-          ⏸
-        </button>
+        <div style={{ display: 'flex', gap: '0.25rem', alignItems: 'center' }}>
+          <button
+            className="btn btn--icon"
+            onClick={toggleNoteNames}
+            title={showNoteNames ? 'Hide note names' : 'Show note names'}
+            style={{ opacity: showNoteNames ? 1 : 0.4 }}
+          >
+            A♪
+          </button>
+          <button className="btn btn--icon" onClick={handlePause} title="Pause (Space)">
+            ⏸
+          </button>
+        </div>
       </header>
 
       {gameState === 'playing' && (
@@ -255,11 +267,14 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
         scoredNotes={scoredNotes}
         currentTimeSec={elapsedSeconds}
         waitingNoteIndex={waitingForNote ? nextPendingIdxRef.current : null}
+        showNoteNames={showNoteNames}
+        bpm={currentSong?.bpm ?? 120}
       />
 
       <VirtualKeyboard
         activeNote={lastNote?.note ?? null}
         expectedNote={expectedNote}
+        waitingForNote={waitingForNote}
       />
 
       {gameState === 'countdown' && (

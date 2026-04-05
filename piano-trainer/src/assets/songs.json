@@ -7,7 +7,8 @@
     "midiFile": "ode-to-joy.mid",
     "trackIndex": 0,
     "durationSeconds": 30,
-    "noteCount": 32
+    "noteCount": 32,
+    "bpm": 120
   },
   {
     "id": "mary-had-a-little-lamb",
@@ -17,7 +18,8 @@
     "midiFile": "mary-had-a-little-lamb.mid",
     "trackIndex": 0,
     "durationSeconds": 20,
-    "noteCount": 26
+    "noteCount": 26,
+    "bpm": 120
   },
   {
     "id": "twinkle-twinkle",
@@ -27,7 +29,8 @@
     "midiFile": "twinkle-twinkle.mid",
     "trackIndex": 0,
     "durationSeconds": 28,
-    "noteCount": 42
+    "noteCount": 42,
+    "bpm": 120
   },
   {
     "id": "hot-cross-buns",
@@ -37,7 +40,8 @@
     "midiFile": "hot-cross-buns.mid",
     "trackIndex": 0,
     "durationSeconds": 10,
-    "noteCount": 17
+    "noteCount": 17,
+    "bpm": 120
   },
   {
     "id": "london-bridge",
@@ -47,7 +51,8 @@
     "midiFile": "london-bridge.mid",
     "trackIndex": 0,
     "durationSeconds": 18,
-    "noteCount": 21
+    "noteCount": 21,
+    "bpm": 120
   },
   {
     "id": "happy-birthday",
@@ -57,7 +62,8 @@
     "midiFile": "happy-birthday.mid",
     "trackIndex": 0,
     "durationSeconds": 16,
-    "noteCount": 25
+    "noteCount": 25,
+    "bpm": 120
   },
   {
     "id": "jingle-bells",
@@ -67,7 +73,8 @@
     "midiFile": "jingle-bells.mid",
     "trackIndex": 0,
     "durationSeconds": 38,
-    "noteCount": 48
+    "noteCount": 48,
+    "bpm": 120
   },
   {
     "id": "fur-elise-opening",
@@ -77,7 +84,8 @@
     "midiFile": "fur-elise.mid",
     "trackIndex": 0,
     "durationSeconds": 25,
-    "noteCount": 27
+    "noteCount": 27,
+    "bpm": 120
   },
   {
     "id": "minuet-g-major",
@@ -87,7 +95,8 @@
     "midiFile": "minuet-g-major.mid",
     "trackIndex": 0,
     "durationSeconds": 30,
-    "noteCount": 30
+    "noteCount": 30,
+    "bpm": 120
   },
   {
     "id": "amazing-grace",
@@ -97,7 +106,8 @@
     "midiFile": "amazing-grace.mid",
     "trackIndex": 0,
     "durationSeconds": 35,
-    "noteCount": 28
+    "noteCount": 28,
+    "bpm": 120
   },
   {
     "id": "when-the-saints",
@@ -107,7 +117,8 @@
     "midiFile": "when-the-saints.mid",
     "trackIndex": 0,
     "durationSeconds": 28,
-    "noteCount": 33
+    "noteCount": 33,
+    "bpm": 120
   },
   {
     "id": "moonlight-sonata",
@@ -117,7 +128,8 @@
     "midiFile": "moonlight-sonata.mid",
     "trackIndex": 0,
     "durationSeconds": 50,
-    "noteCount": 25
+    "noteCount": 25,
+    "bpm": 120
   },
   {
     "id": "turkish-march",
@@ -127,6 +139,7 @@
     "midiFile": "turkish-march.mid",
     "trackIndex": 0,
     "durationSeconds": 30,
-    "noteCount": 44
+    "noteCount": 44,
+    "bpm": 120
   }
 ]

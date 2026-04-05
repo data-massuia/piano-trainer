@@ -6,6 +6,8 @@ interface Props {
   scoredNotes: ScoredNote[];
   currentTimeSec: number;
   waitingNoteIndex?: number | null;
+  showNoteNames?: boolean;
+  bpm?: number;
   width?: number;
   height?: number;
 }
@@ -44,6 +46,8 @@ export function StaffRenderer({
   scoredNotes,
   currentTimeSec,
   waitingNoteIndex = null,
+  showNoteNames = true,
+  bpm = 120,
   width = 640,
   height = 160,
 }: Props) {
@@ -54,11 +58,15 @@ export function StaffRenderer({
   const notesRef = useRef(notes);
   const scoredRef = useRef(scoredNotes);
   const waitingNoteRef = useRef(waitingNoteIndex);
+  const showNoteNamesRef = useRef(showNoteNames);
+  const bpmRef = useRef(bpm);
 
   useEffect(() => { timeRef.current = currentTimeSec; }, [currentTimeSec]);
   useEffect(() => { notesRef.current = notes; }, [notes]);
   useEffect(() => { scoredRef.current = scoredNotes; }, [scoredNotes]);
   useEffect(() => { waitingNoteRef.current = waitingNoteIndex; }, [waitingNoteIndex]);
+  useEffect(() => { showNoteNamesRef.current = showNoteNames; }, [showNoteNames]);
+  useEffect(() => { bpmRef.current = bpm; }, [bpm]);
 
   // Start the RAF render loop once
   useEffect(() => {
@@ -108,10 +116,36 @@ export function StaffRenderer({
       const allNotes = notesRef.current;
       const scored = scoredRef.current;
       const waitingIdx = waitingNoteRef.current;
+      const showNames = showNoteNamesRef.current;
+      const currentBpm = bpmRef.current;
 
       // ── Background ────────────────────────────────────────────────
       ctx.fillStyle = '#1a1a2e';
       ctx.fillRect(0, 0, width, height);
+
+      // ── Beat lines ────────────────────────────────────────────────
+      {
+        const beatIntervalSec = 60 / currentBpm;
+        // Time at the left edge of the canvas
+        const leftEdgeTimeSec = t - PLAYHEAD_X / PIXELS_PER_SEC;
+        // First beat time that falls after the left edge
+        const firstBeatTime = Math.ceil(leftEdgeTimeSec / beatIntervalSec) * beatIntervalSec;
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([3, 4]);
+        for (
+          let beatTime = firstBeatTime;
+          beatTime <= t + (width - PLAYHEAD_X) / PIXELS_PER_SEC;
+          beatTime += beatIntervalSec
+        ) {
+          const bx = PLAYHEAD_X + (beatTime - t) * PIXELS_PER_SEC;
+          ctx.beginPath();
+          ctx.moveTo(bx, 0);
+          ctx.lineTo(bx, height);
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
 
       // ── Staff lines ───────────────────────────────────────────────
       ctx.strokeStyle = '#475569';
@@ -189,6 +223,15 @@ export function StaffRenderer({
         }
         ctx.stroke();
 
+        // Note name label below the note head (toggle)
+        if (showNames) {
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = 'rgba(255,255,255,0.6)';
+          ctx.font = '9px monospace';
+          ctx.fillText(note.name, x, y + NOTE_RY + 2);
+        }
+
         // Highlight ring when note is at playhead (within 100ms)
         if (Math.abs(note.time - t) < 0.1) {
           ctx.strokeStyle = 'rgba(255,255,255,0.6)';
@@ -207,6 +250,21 @@ export function StaffRenderer({
           ctx.beginPath();
           ctx.ellipse(x, y, NOTE_RX + 8, NOTE_RY + 8, -0.25, 0, Math.PI * 2);
           ctx.stroke();
+
+          // Large note name label above the note head
+          const labelY = y - 30;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+
+          // Hint text above the label
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '11px sans-serif';
+          ctx.fillText('▼ Play this note', x, labelY - 14);
+
+          // Bold note name in cyan
+          ctx.fillStyle = '#67e8f9';
+          ctx.font = 'bold 18px sans-serif';
+          ctx.fillText(note.name, x, labelY);
         }
       });
 
