@@ -5,10 +5,10 @@
     "artist": "Beethoven",
     "difficulty": "beginner",
     "midiFile": "ode-to-joy.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 32,
-    "bpm": 120,
+    "trackIndex": 4,
+    "durationSeconds": 122,
+    "noteCount": 840,
+    "bpm": 145,
     "order": 1
   },
   {
@@ -18,9 +18,9 @@
     "difficulty": "beginner",
     "midiFile": "mary-had-a-little-lamb.mid",
     "trackIndex": 0,
-    "durationSeconds": 20,
-    "noteCount": 26,
-    "bpm": 120,
+    "durationSeconds": 193,
+    "noteCount": 3907,
+    "bpm": 124,
     "order": 2
   },
   {
@@ -29,10 +29,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "hot-cross-buns.mid",
-    "trackIndex": 0,
-    "durationSeconds": 10,
-    "noteCount": 17,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 15,
+    "noteCount": 73,
+    "bpm": 125,
     "order": 3
   },
   {
@@ -41,10 +41,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "twinkle-twinkle.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 42,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 30,
+    "noteCount": 90,
+    "bpm": 95,
     "order": 4
   },
   {
@@ -53,10 +53,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "happy-birthday.mid",
-    "trackIndex": 0,
-    "durationSeconds": 16,
-    "noteCount": 25,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 10,
+    "noteCount": 32,
+    "bpm": 95,
     "order": 5
   },
   {
@@ -65,10 +65,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "london-bridge.mid",
-    "trackIndex": 0,
-    "durationSeconds": 18,
-    "noteCount": 21,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 19,
+    "noteCount": 80,
+    "bpm": 100,
     "order": 6
   },
   {
@@ -77,10 +77,10 @@
     "artist": "J. Pierpont",
     "difficulty": "beginner",
     "midiFile": "jingle-bells.mid",
-    "trackIndex": 0,
-    "durationSeconds": 38,
-    "noteCount": 48,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 73,
+    "noteCount": 540,
+    "bpm": 105,
     "order": 7
   },
   {
@@ -89,10 +89,10 @@
     "artist": "Beethoven",
     "difficulty": "intermediate",
     "midiFile": "fur-elise.mid",
-    "trackIndex": 0,
-    "durationSeconds": 25,
-    "noteCount": 27,
-    "bpm": 120,
+    "trackIndex": 2,
+    "durationSeconds": 128,
+    "noteCount": 950,
+    "bpm": 159,
     "order": 8
   },
   {
@@ -101,10 +101,10 @@
     "artist": "Traditional",
     "difficulty": "intermediate",
     "midiFile": "amazing-grace.mid",
-    "trackIndex": 0,
-    "durationSeconds": 35,
-    "noteCount": 28,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 69,
+    "noteCount": 190,
+    "bpm": 85,
     "order": 9
   },
   {
@@ -113,9 +113,9 @@
     "artist": "Bach",
     "difficulty": "intermediate",
     "midiFile": "minuet-g-major.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 30,
+    "trackIndex": 1,
+    "durationSeconds": 144,
+    "noteCount": 815,
     "bpm": 120,
     "order": 10
   },
@@ -126,9 +126,9 @@
     "difficulty": "intermediate",
     "midiFile": "when-the-saints.mid",
     "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 33,
-    "bpm": 120,
+    "durationSeconds": 66,
+    "noteCount": 2331,
+    "bpm": 138,
     "order": 11
   },
   {
@@ -137,10 +137,10 @@
     "artist": "Beethoven",
     "difficulty": "advanced",
     "midiFile": "moonlight-sonata.mid",
-    "trackIndex": 0,
-    "durationSeconds": 50,
-    "noteCount": 25,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 663,
+    "noteCount": 1146,
+    "bpm": 25,
     "order": 12
   },
   {
@@ -149,9 +149,9 @@
     "artist": "Mozart",
     "difficulty": "advanced",
     "midiFile": "turkish-march.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 44,
+    "trackIndex": 1,
+    "durationSeconds": 224,
+    "noteCount": 2851,
     "bpm": 120,
     "order": 13
   },
@@ -161,10 +161,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "row-row-row-your-boat.mid",
-    "trackIndex": 0,
-    "durationSeconds": 22,
-    "noteCount": 27,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 19,
+    "noteCount": 94,
+    "bpm": 150,
     "order": 14
   },
   {
@@ -173,10 +173,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "old-macdonald.mid",
-    "trackIndex": 0,
-    "durationSeconds": 24,
-    "noteCount": 29,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 43,
+    "noteCount": 210,
+    "bpm": 90,
     "order": 15
   },
   {
@@ -185,10 +185,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "baa-baa-black-sheep.mid",
-    "trackIndex": 0,
-    "durationSeconds": 22,
-    "noteCount": 28,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 21,
+    "noteCount": 72,
+    "bpm": 92,
     "order": 16
   },
   {
@@ -197,10 +197,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "are-you-sleeping.mid",
-    "trackIndex": 0,
-    "durationSeconds": 26,
-    "noteCount": 32,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 35,
+    "noteCount": 88,
+    "bpm": 110,
     "order": 17
   },
   {
@@ -210,9 +210,9 @@
     "difficulty": "beginner",
     "midiFile": "yankee-doodle.mid",
     "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 32,
-    "bpm": 120,
+    "durationSeconds": 84,
+    "noteCount": 3266,
+    "bpm": 134,
     "order": 18
   },
   {
@@ -221,10 +221,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "this-old-man.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 34,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 24,
+    "noteCount": 104,
+    "bpm": 80,
     "order": 19
   },
   {
@@ -233,10 +233,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "pop-goes-the-weasel.mid",
-    "trackIndex": 0,
-    "durationSeconds": 24,
-    "noteCount": 27,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 18,
+    "noteCount": 97,
+    "bpm": 158,
     "order": 20
   },
   {
@@ -246,9 +246,9 @@
     "difficulty": "beginner",
     "midiFile": "oh-susanna.mid",
     "trackIndex": 0,
-    "durationSeconds": 34,
-    "noteCount": 41,
-    "bpm": 120,
+    "durationSeconds": 150,
+    "noteCount": 6296,
+    "bpm": 168,
     "order": 21
   },
   {
@@ -257,10 +257,10 @@
     "artist": "Stephen Foster",
     "difficulty": "beginner",
     "midiFile": "camptown-races.mid",
-    "trackIndex": 0,
-    "durationSeconds": 32,
-    "noteCount": 32,
-    "bpm": 120,
+    "trackIndex": 5,
+    "durationSeconds": 144,
+    "noteCount": 1982,
+    "bpm": 100,
     "order": 22
   },
   {
@@ -269,10 +269,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "you-are-my-sunshine.mid",
-    "trackIndex": 0,
-    "durationSeconds": 32,
-    "noteCount": 32,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 136,
+    "noteCount": 2620,
+    "bpm": 108,
     "order": 23
   },
   {
@@ -282,9 +282,9 @@
     "difficulty": "beginner",
     "midiFile": "home-on-the-range.mid",
     "trackIndex": 0,
-    "durationSeconds": 34,
-    "noteCount": 32,
-    "bpm": 120,
+    "durationSeconds": 179,
+    "noteCount": 3091,
+    "bpm": 130,
     "order": 24
   },
   {
@@ -293,10 +293,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "oh-my-darling-clementine.mid",
-    "trackIndex": 0,
-    "durationSeconds": 34,
-    "noteCount": 33,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 230,
+    "noteCount": 1605,
+    "bpm": 65,
     "order": 25
   },
   {
@@ -305,10 +305,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "shell-be-coming.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 29,
-    "bpm": 120,
+    "trackIndex": 3,
+    "durationSeconds": 120,
+    "noteCount": 2670,
+    "bpm": 135,
     "order": 26
   },
   {
@@ -317,10 +317,10 @@
     "artist": "Franz Gruber",
     "difficulty": "beginner",
     "midiFile": "silent-night.mid",
-    "trackIndex": 0,
-    "durationSeconds": 38,
-    "noteCount": 30,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 111,
+    "noteCount": 338,
+    "bpm": 39,
     "order": 27
   },
   {
@@ -329,10 +329,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "joy-to-the-world.mid",
-    "trackIndex": 0,
-    "durationSeconds": 32,
-    "noteCount": 28,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 54,
+    "noteCount": 350,
+    "bpm": 85,
     "order": 28
   },
   {
@@ -341,10 +341,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "o-christmas-tree.mid",
-    "trackIndex": 0,
-    "durationSeconds": 26,
-    "noteCount": 28,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 72,
+    "noteCount": 232,
+    "bpm": 60,
     "order": 29
   },
   {
@@ -353,10 +353,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "deck-the-halls.mid",
-    "trackIndex": 0,
-    "durationSeconds": 32,
-    "noteCount": 36,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 85,
+    "noteCount": 532,
+    "bpm": 90,
     "order": 30
   },
   {
@@ -365,10 +365,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "we-wish-you-merry-christmas.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 29,
-    "bpm": 120,
+    "trackIndex": 4,
+    "durationSeconds": 85,
+    "noteCount": 1422,
+    "bpm": 76,
     "order": 31
   },
   {
@@ -377,10 +377,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "the-first-noel.mid",
-    "trackIndex": 0,
-    "durationSeconds": 34,
-    "noteCount": 33,
-    "bpm": 120,
+    "trackIndex": 7,
+    "durationSeconds": 179,
+    "noteCount": 3643,
+    "bpm": 90,
     "order": 32
   },
   {
@@ -389,10 +389,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "auld-lang-syne.mid",
-    "trackIndex": 0,
-    "durationSeconds": 32,
-    "noteCount": 32,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 79,
+    "noteCount": 388,
+    "bpm": 100,
     "order": 33
   },
   {
@@ -401,10 +401,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "greensleeves.mid",
-    "trackIndex": 0,
-    "durationSeconds": 36,
-    "noteCount": 32,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 192,
+    "noteCount": 216,
+    "bpm": 30,
     "order": 34
   },
   {
@@ -413,10 +413,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "scarborough-fair.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 27,
-    "bpm": 120,
+    "trackIndex": 3,
+    "durationSeconds": 105,
+    "noteCount": 704,
+    "bpm": 78,
     "order": 35
   },
   {
@@ -425,10 +425,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "hes-got-the-whole-world.mid",
-    "trackIndex": 0,
-    "durationSeconds": 20,
-    "noteCount": 20,
-    "bpm": 120,
+    "trackIndex": 4,
+    "durationSeconds": 251,
+    "noteCount": 2933,
+    "bpm": 90,
     "order": 36
   },
   {
@@ -437,10 +437,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "skip-to-my-lou.mid",
-    "trackIndex": 0,
-    "durationSeconds": 26,
-    "noteCount": 28,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 82,
+    "noteCount": 2380,
+    "bpm": 100,
     "order": 37
   },
   {
@@ -449,10 +449,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "down-in-the-valley.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 27,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 33,
+    "noteCount": 200,
+    "bpm": 110,
     "order": 38
   },
   {
@@ -461,10 +461,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "red-river-valley.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 27,
-    "bpm": 120,
+    "trackIndex": 4,
+    "durationSeconds": 144,
+    "noteCount": 1791,
+    "bpm": 89,
     "order": 39
   },
   {
@@ -473,10 +473,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "my-bonnie.mid",
-    "trackIndex": 0,
-    "durationSeconds": 34,
-    "noteCount": 33,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 140,
+    "noteCount": 3823,
+    "bpm": 167,
     "order": 40
   },
   {
@@ -485,10 +485,10 @@
     "artist": "Traditional",
     "difficulty": "beginner",
     "midiFile": "good-night-ladies.mid",
-    "trackIndex": 0,
-    "durationSeconds": 26,
-    "noteCount": 24,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 271,
+    "noteCount": 5063,
+    "bpm": 156,
     "order": 41
   },
   {
@@ -497,10 +497,10 @@
     "artist": "Woody Guthrie",
     "difficulty": "beginner",
     "midiFile": "this-land-is-your-land.mid",
-    "trackIndex": 0,
-    "durationSeconds": 32,
-    "noteCount": 36,
-    "bpm": 120,
+    "trackIndex": 3,
+    "durationSeconds": 30,
+    "noteCount": 220,
+    "bpm": 127,
     "order": 42
   },
   {
@@ -510,9 +510,9 @@
     "difficulty": "beginner",
     "midiFile": "michael-row-the-boat.mid",
     "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 24,
-    "bpm": 120,
+    "durationSeconds": 378,
+    "noteCount": 7397,
+    "bpm": 94,
     "order": 43
   },
   {
@@ -521,10 +521,10 @@
     "artist": "Scott Joplin",
     "difficulty": "intermediate",
     "midiFile": "the-entertainer.mid",
-    "trackIndex": 0,
-    "durationSeconds": 35,
-    "noteCount": 48,
-    "bpm": 100,
+    "trackIndex": 1,
+    "durationSeconds": 24,
+    "noteCount": 108,
+    "bpm": 135,
     "order": 44
   },
   {
@@ -533,10 +533,10 @@
     "artist": "Erik Satie",
     "difficulty": "intermediate",
     "midiFile": "gymnopedie-no-1.mid",
-    "trackIndex": 0,
-    "durationSeconds": 55,
-    "noteCount": 24,
-    "bpm": 72,
+    "trackIndex": 6,
+    "durationSeconds": 154,
+    "noteCount": 447,
+    "bpm": 91,
     "order": 45
   },
   {
@@ -545,10 +545,10 @@
     "artist": "Claude Debussy",
     "difficulty": "intermediate",
     "midiFile": "clair-de-lune-theme.mid",
-    "trackIndex": 0,
-    "durationSeconds": 48,
-    "noteCount": 20,
-    "bpm": 66,
+    "trackIndex": 1,
+    "durationSeconds": 353,
+    "noteCount": 1498,
+    "bpm": 54,
     "order": 46
   },
   {
@@ -557,10 +557,10 @@
     "artist": "Friedrich Burgmüller",
     "difficulty": "intermediate",
     "midiFile": "arabesque-burgmuller.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 50,
-    "bpm": 132,
+    "trackIndex": 1,
+    "durationSeconds": 2538,
+    "noteCount": 2912,
+    "bpm": 10,
     "order": 47
   },
   {
@@ -569,10 +569,10 @@
     "artist": "Johann Pachelbel",
     "difficulty": "intermediate",
     "midiFile": "canon-in-d-melody.mid",
-    "trackIndex": 0,
-    "durationSeconds": 36,
-    "noteCount": 44,
-    "bpm": 100,
+    "trackIndex": 1,
+    "durationSeconds": 875,
+    "noteCount": 2711,
+    "bpm": 64,
     "order": 48
   },
   {
@@ -581,10 +581,10 @@
     "artist": "J.S. Bach",
     "difficulty": "intermediate",
     "midiFile": "jesu-joy.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 45,
-    "bpm": 96,
+    "trackIndex": 1,
+    "durationSeconds": 320,
+    "noteCount": 2693,
+    "bpm": 40,
     "order": 49
   },
   {
@@ -593,10 +593,10 @@
     "artist": "J.S. Bach",
     "difficulty": "intermediate",
     "midiFile": "air-on-g-string.mid",
-    "trackIndex": 0,
-    "durationSeconds": 48,
-    "noteCount": 32,
-    "bpm": 60,
+    "trackIndex": 1,
+    "durationSeconds": 296,
+    "noteCount": 2058,
+    "bpm": 30,
     "order": 50
   },
   {
@@ -606,9 +606,9 @@
     "difficulty": "intermediate",
     "midiFile": "ave-maria-schubert.mid",
     "trackIndex": 0,
-    "durationSeconds": 48,
-    "noteCount": 28,
-    "bpm": 60,
+    "durationSeconds": 183,
+    "noteCount": 996,
+    "bpm": 110,
     "order": 51
   },
   {
@@ -617,10 +617,10 @@
     "artist": "Jacques Offenbach",
     "difficulty": "intermediate",
     "midiFile": "barcarolle-offenbach.mid",
-    "trackIndex": 0,
-    "durationSeconds": 42,
-    "noteCount": 34,
-    "bpm": 80,
+    "trackIndex": 1,
+    "durationSeconds": 261,
+    "noteCount": 1624,
+    "bpm": 120,
     "order": 52
   },
   {
@@ -629,10 +629,10 @@
     "artist": "Camille Saint-Saëns",
     "difficulty": "intermediate",
     "midiFile": "the-swan-saint-saens.mid",
-    "trackIndex": 0,
-    "durationSeconds": 48,
-    "noteCount": 28,
-    "bpm": 66,
+    "trackIndex": 2,
+    "durationSeconds": 197,
+    "noteCount": 1036,
+    "bpm": 50,
     "order": 53
   },
   {
@@ -641,10 +641,10 @@
     "artist": "Frédéric Chopin",
     "difficulty": "intermediate",
     "midiFile": "waltz-a-minor-chopin.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 36,
-    "bpm": 132,
+    "trackIndex": 1,
+    "durationSeconds": 314,
+    "noteCount": 1905,
+    "bpm": 120,
     "order": 54
   },
   {
@@ -653,10 +653,10 @@
     "artist": "Frédéric Chopin",
     "difficulty": "intermediate",
     "midiFile": "prelude-op28-no4.mid",
-    "trackIndex": 0,
-    "durationSeconds": 48,
-    "noteCount": 20,
-    "bpm": 60,
+    "trackIndex": 1,
+    "durationSeconds": 299,
+    "noteCount": 1002,
+    "bpm": 50,
     "order": 55
   },
   {
@@ -665,10 +665,10 @@
     "artist": "Muzio Clementi",
     "difficulty": "intermediate",
     "midiFile": "sonatina-clementi.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 36,
-    "bpm": 120,
+    "trackIndex": 4,
+    "durationSeconds": 246,
+    "noteCount": 1568,
+    "bpm": 52,
     "order": 56
   },
   {
@@ -677,10 +677,10 @@
     "artist": "Ludwig van Beethoven",
     "difficulty": "intermediate",
     "midiFile": "country-dance-beethoven.mid",
-    "trackIndex": 0,
-    "durationSeconds": 26,
-    "noteCount": 32,
-    "bpm": 120,
+    "trackIndex": 8,
+    "durationSeconds": 182,
+    "noteCount": 1777,
+    "bpm": 140,
     "order": 57
   },
   {
@@ -689,10 +689,10 @@
     "artist": "Ludwig van Beethoven",
     "difficulty": "intermediate",
     "midiFile": "romance-beethoven.mid",
-    "trackIndex": 0,
-    "durationSeconds": 38,
-    "noteCount": 32,
-    "bpm": 80,
+    "trackIndex": 3,
+    "durationSeconds": 286,
+    "noteCount": 224,
+    "bpm": 128,
     "order": 58
   },
   {
@@ -701,10 +701,10 @@
     "artist": "Franz Schubert",
     "difficulty": "intermediate",
     "midiFile": "german-dance-schubert.mid",
-    "trackIndex": 0,
-    "durationSeconds": 24,
-    "noteCount": 36,
-    "bpm": 120,
+    "trackIndex": 2,
+    "durationSeconds": 145,
+    "noteCount": 1016,
+    "bpm": 100,
     "order": 59
   },
   {
@@ -713,10 +713,10 @@
     "artist": "Robert Schumann",
     "difficulty": "intermediate",
     "midiFile": "sweet-dreams-schumann.mid",
-    "trackIndex": 0,
-    "durationSeconds": 42,
-    "noteCount": 26,
-    "bpm": 72,
+    "trackIndex": 1,
+    "durationSeconds": 223,
+    "noteCount": 459,
+    "bpm": 35,
     "order": 60
   },
   {
@@ -726,9 +726,9 @@
     "difficulty": "intermediate",
     "midiFile": "wild-horseman-schumann.mid",
     "trackIndex": 0,
-    "durationSeconds": 26,
-    "noteCount": 36,
-    "bpm": 120,
+    "durationSeconds": 295,
+    "noteCount": 2387,
+    "bpm": 124,
     "order": 61
   },
   {
@@ -737,10 +737,10 @@
     "artist": "Albert Ellmenreich",
     "difficulty": "intermediate",
     "midiFile": "spinning-song.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 48,
-    "bpm": 132,
+    "trackIndex": 2,
+    "durationSeconds": 96,
+    "noteCount": 492,
+    "bpm": 60,
     "order": 62
   },
   {
@@ -749,10 +749,10 @@
     "artist": "Ludwig van Beethoven",
     "difficulty": "intermediate",
     "midiFile": "sonatina-g-beethoven.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 40,
-    "bpm": 120,
+    "trackIndex": 1,
+    "durationSeconds": 398,
+    "noteCount": 3760,
+    "bpm": 130,
     "order": 63
   },
   {
@@ -761,10 +761,10 @@
     "artist": "Mendelssohn / Wesley",
     "difficulty": "intermediate",
     "midiFile": "hark-herald-angels.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 36,
-    "bpm": 100,
+    "trackIndex": 1,
+    "durationSeconds": 168,
+    "noteCount": 775,
+    "bpm": 75,
     "order": 64
   },
   {
@@ -773,10 +773,10 @@
     "artist": "Adolphe Adam",
     "difficulty": "intermediate",
     "midiFile": "o-holy-night.mid",
-    "trackIndex": 0,
-    "durationSeconds": 46,
-    "noteCount": 28,
-    "bpm": 66,
+    "trackIndex": 1,
+    "durationSeconds": 14,
+    "noteCount": 128,
+    "bpm": 140,
     "order": 65
   },
   {
@@ -786,9 +786,9 @@
     "difficulty": "intermediate",
     "midiFile": "what-child-is-this.mid",
     "trackIndex": 0,
-    "durationSeconds": 34,
-    "noteCount": 32,
-    "bpm": 90,
+    "durationSeconds": 255,
+    "noteCount": 3064,
+    "bpm": 63,
     "order": 66
   },
   {
@@ -797,10 +797,10 @@
     "artist": "John Henry Hopkins Jr.",
     "difficulty": "intermediate",
     "midiFile": "we-three-kings.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 28,
-    "bpm": 90,
+    "trackIndex": 1,
+    "durationSeconds": 98,
+    "noteCount": 310,
+    "bpm": 60,
     "order": 67
   },
   {
@@ -809,10 +809,10 @@
     "artist": "Traditional",
     "difficulty": "intermediate",
     "midiFile": "good-king-wenceslas.mid",
-    "trackIndex": 0,
-    "durationSeconds": 26,
-    "noteCount": 28,
-    "bpm": 100,
+    "trackIndex": 1,
+    "durationSeconds": 62,
+    "noteCount": 426,
+    "bpm": 132,
     "order": 68
   },
   {
@@ -821,10 +821,10 @@
     "artist": "Traditional",
     "difficulty": "intermediate",
     "midiFile": "god-rest-ye-merry.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 36,
-    "bpm": 100,
+    "trackIndex": 1,
+    "durationSeconds": 61,
+    "noteCount": 370,
+    "bpm": 150,
     "order": 69
   },
   {
@@ -833,9 +833,9 @@
     "artist": "Traditional",
     "difficulty": "intermediate",
     "midiFile": "angels-we-have-heard.mid",
-    "trackIndex": 0,
-    "durationSeconds": 26,
-    "noteCount": 32,
+    "trackIndex": 1,
+    "durationSeconds": 101,
+    "noteCount": 520,
     "bpm": 100,
     "order": 70
   },
@@ -845,10 +845,10 @@
     "artist": "John Francis Wade",
     "difficulty": "intermediate",
     "midiFile": "o-come-all-ye-faithful.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 36,
-    "bpm": 100,
+    "trackIndex": 1,
+    "durationSeconds": 92,
+    "noteCount": 438,
+    "bpm": 105,
     "order": 71
   },
   {
@@ -857,10 +857,10 @@
     "artist": "Traditional",
     "difficulty": "intermediate",
     "midiFile": "away-in-a-manger.mid",
-    "trackIndex": 0,
-    "durationSeconds": 34,
-    "noteCount": 32,
-    "bpm": 80,
+    "trackIndex": 1,
+    "durationSeconds": 65,
+    "noteCount": 282,
+    "bpm": 88,
     "order": 72
   },
   {
@@ -869,10 +869,10 @@
     "artist": "Traditional",
     "difficulty": "intermediate",
     "midiFile": "o-little-town-bethlehem.mid",
-    "trackIndex": 0,
-    "durationSeconds": 38,
-    "noteCount": 32,
-    "bpm": 80,
+    "trackIndex": 1,
+    "durationSeconds": 85,
+    "noteCount": 388,
+    "bpm": 90,
     "order": 73
   },
   {
@@ -881,10 +881,10 @@
     "artist": "J.S. Bach",
     "difficulty": "advanced",
     "midiFile": "bach-prelude-c-major.mid",
-    "trackIndex": 0,
-    "durationSeconds": 55,
-    "noteCount": 40,
-    "bpm": 72,
+    "trackIndex": 1,
+    "durationSeconds": 236,
+    "noteCount": 1318,
+    "bpm": 120,
     "order": 74
   },
   {
@@ -893,10 +893,10 @@
     "artist": "J.S. Bach",
     "difficulty": "advanced",
     "midiFile": "bach-invention-no1.mid",
-    "trackIndex": 0,
-    "durationSeconds": 35,
-    "noteCount": 48,
-    "bpm": 100,
+    "trackIndex": 1,
+    "durationSeconds": 88,
+    "noteCount": 508,
+    "bpm": 120,
     "order": 75
   },
   {
@@ -905,10 +905,10 @@
     "artist": "W.A. Mozart",
     "difficulty": "advanced",
     "midiFile": "eine-kleine-nachtmusik.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 52,
-    "bpm": 132,
+    "trackIndex": 1,
+    "durationSeconds": 341,
+    "noteCount": 31879,
+    "bpm": 135,
     "order": 76
   },
   {
@@ -918,9 +918,9 @@
     "difficulty": "advanced",
     "midiFile": "sonata-k331-theme.mid",
     "trackIndex": 0,
-    "durationSeconds": 35,
-    "noteCount": 46,
-    "bpm": 100,
+    "durationSeconds": 1089,
+    "noteCount": 12742,
+    "bpm": 120,
     "order": 77
   },
   {
@@ -929,10 +929,10 @@
     "artist": "W.A. Mozart",
     "difficulty": "advanced",
     "midiFile": "symphony-no40-theme.mid",
-    "trackIndex": 0,
-    "durationSeconds": 24,
-    "noteCount": 36,
-    "bpm": 132,
+    "trackIndex": 5,
+    "durationSeconds": 220,
+    "noteCount": 2628,
+    "bpm": 32,
     "order": 78
   },
   {
@@ -941,10 +941,10 @@
     "artist": "Ludwig van Beethoven",
     "difficulty": "advanced",
     "midiFile": "pathetique-adagio.mid",
-    "trackIndex": 0,
-    "durationSeconds": 60,
-    "noteCount": 36,
-    "bpm": 54,
+    "trackIndex": 2,
+    "durationSeconds": 350,
+    "noteCount": 1654,
+    "bpm": 25,
     "order": 79
   },
   {
@@ -953,10 +953,10 @@
     "artist": "Ludwig van Beethoven",
     "difficulty": "advanced",
     "midiFile": "waldstein-theme.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 36,
-    "bpm": 132,
+    "trackIndex": 9,
+    "durationSeconds": 577,
+    "noteCount": 15232,
+    "bpm": 211,
     "order": 80
   },
   {
@@ -965,10 +965,10 @@
     "artist": "Frédéric Chopin",
     "difficulty": "advanced",
     "midiFile": "nocturne-op9-no2.mid",
-    "trackIndex": 0,
-    "durationSeconds": 65,
-    "noteCount": 24,
-    "bpm": 54,
+    "trackIndex": 1,
+    "durationSeconds": 248,
+    "noteCount": 1299,
+    "bpm": 120,
     "order": 81
   },
   {
@@ -977,10 +977,10 @@
     "artist": "Frédéric Chopin",
     "difficulty": "advanced",
     "midiFile": "etude-op10-no3-tristesse.mid",
-    "trackIndex": 0,
-    "durationSeconds": 48,
-    "noteCount": 36,
-    "bpm": 66,
+    "trackIndex": 1,
+    "durationSeconds": 159,
+    "noteCount": 2208,
+    "bpm": 124,
     "order": 82
   },
   {
@@ -989,10 +989,10 @@
     "artist": "Frédéric Chopin",
     "difficulty": "advanced",
     "midiFile": "raindrop-prelude.mid",
-    "trackIndex": 0,
-    "durationSeconds": 55,
-    "noteCount": 36,
-    "bpm": 60,
+    "trackIndex": 2,
+    "durationSeconds": 309,
+    "noteCount": 1518,
+    "bpm": 70,
     "order": 83
   },
   {
@@ -1001,10 +1001,10 @@
     "artist": "Frédéric Chopin",
     "difficulty": "advanced",
     "midiFile": "waltz-csharp-minor.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 40,
-    "bpm": 116,
+    "trackIndex": 1,
+    "durationSeconds": 128,
+    "noteCount": 1065,
+    "bpm": 120,
     "order": 84
   },
   {
@@ -1014,9 +1014,9 @@
     "difficulty": "advanced",
     "midiFile": "liebestraum-no3.mid",
     "trackIndex": 0,
-    "durationSeconds": 55,
-    "noteCount": 33,
-    "bpm": 60,
+    "durationSeconds": 317,
+    "noteCount": 1885,
+    "bpm": 108,
     "order": 85
   },
   {
@@ -1025,10 +1025,10 @@
     "artist": "Johannes Brahms",
     "difficulty": "advanced",
     "midiFile": "hungarian-dance-no5.mid",
-    "trackIndex": 0,
-    "durationSeconds": 26,
-    "noteCount": 40,
-    "bpm": 132,
+    "trackIndex": 3,
+    "durationSeconds": 304,
+    "noteCount": 1826,
+    "bpm": 34,
     "order": 86
   },
   {
@@ -1037,10 +1037,10 @@
     "artist": "J.S. Bach",
     "difficulty": "advanced",
     "midiFile": "toccata-fugue-theme.mid",
-    "trackIndex": 0,
-    "durationSeconds": 32,
-    "noteCount": 32,
-    "bpm": 100,
+    "trackIndex": 1,
+    "durationSeconds": 1384,
+    "noteCount": 6112,
+    "bpm": 25,
     "order": 87
   },
   {
@@ -1049,10 +1049,10 @@
     "artist": "George Frideric Handel",
     "difficulty": "advanced",
     "midiFile": "harmonious-blacksmith.mid",
-    "trackIndex": 0,
-    "durationSeconds": 30,
-    "noteCount": 36,
-    "bpm": 100,
+    "trackIndex": 3,
+    "durationSeconds": 965,
+    "noteCount": 7574,
+    "bpm": 61,
     "order": 88
   },
   {
@@ -1061,10 +1061,10 @@
     "artist": "Pyotr Tchaikovsky",
     "difficulty": "advanced",
     "midiFile": "sugar-plum-fairy.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 44,
-    "bpm": 100,
+    "trackIndex": 23,
+    "durationSeconds": 1110,
+    "noteCount": 33302,
+    "bpm": 120,
     "order": 89
   },
   {
@@ -1073,10 +1073,10 @@
     "artist": "Pyotr Tchaikovsky",
     "difficulty": "advanced",
     "midiFile": "waltz-of-flowers.mid",
-    "trackIndex": 0,
-    "durationSeconds": 24,
-    "noteCount": 36,
-    "bpm": 132,
+    "trackIndex": 1,
+    "durationSeconds": 104,
+    "noteCount": 1235,
+    "bpm": 60,
     "order": 90
   },
   {
@@ -1085,10 +1085,10 @@
     "artist": "Bedřich Smetana",
     "difficulty": "advanced",
     "midiFile": "the-moldau-theme.mid",
-    "trackIndex": 0,
-    "durationSeconds": 55,
-    "noteCount": 32,
-    "bpm": 60,
+    "trackIndex": 1,
+    "durationSeconds": 644,
+    "noteCount": 15398,
+    "bpm": 80,
     "order": 91
   },
   {
@@ -1097,10 +1097,10 @@
     "artist": "Antonio Vivaldi",
     "difficulty": "advanced",
     "midiFile": "spring-vivaldi.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 36,
-    "bpm": 120,
+    "trackIndex": 5,
+    "durationSeconds": 402,
+    "noteCount": 554,
+    "bpm": 80,
     "order": 92
   },
   {
@@ -1109,10 +1109,10 @@
     "artist": "Frédéric Chopin",
     "difficulty": "advanced",
     "midiFile": "revolutionary-etude.mid",
-    "trackIndex": 0,
-    "durationSeconds": 28,
-    "noteCount": 32,
-    "bpm": 120,
+    "trackIndex": 2,
+    "durationSeconds": 112,
+    "noteCount": 1337,
+    "bpm": 169,
     "order": 93
   },
   {
@@ -1122,9 +1122,9 @@
     "difficulty": "advanced",
     "midiFile": "la-campanella-theme.mid",
     "trackIndex": 0,
-    "durationSeconds": 32,
-    "noteCount": 32,
-    "bpm": 108,
+    "durationSeconds": 264,
+    "noteCount": 4404,
+    "bpm": 100,
     "order": 94
   },
   {
@@ -1133,10 +1133,10 @@
     "artist": "Ludwig van Beethoven",
     "difficulty": "advanced",
     "midiFile": "moonlight-sonata-3rd.mid",
-    "trackIndex": 0,
-    "durationSeconds": 22,
-    "noteCount": 28,
-    "bpm": 132,
+    "trackIndex": 2,
+    "durationSeconds": 586,
+    "noteCount": 8573,
+    "bpm": 159,
     "order": 95
   },
   {
@@ -1145,9 +1145,9 @@
     "artist": "Claude Debussy",
     "difficulty": "advanced",
     "midiFile": "clair-de-lune-main.mid",
-    "trackIndex": 0,
-    "durationSeconds": 65,
-    "noteCount": 40,
+    "trackIndex": 1,
+    "durationSeconds": 353,
+    "noteCount": 1498,
     "bpm": 54,
     "order": 96
   }
