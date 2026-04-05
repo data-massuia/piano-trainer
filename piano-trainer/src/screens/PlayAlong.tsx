@@ -8,6 +8,7 @@ import { calculateScore } from '../lib/scoring';
 import { parseMidi } from '../lib/midiParser';
 import { Countdown } from '../components/Countdown';
 import { PauseOverlay } from '../components/PauseOverlay';
+import { ScoreHUD } from '../components/ScoreHUD';
 import { StaffRenderer } from '../components/StaffRenderer';
 import { VirtualKeyboard } from '../components/VirtualKeyboard';
 import type { NoteEvent, ScoredNote } from '../types/song';
@@ -244,6 +245,10 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
           ⏸
         </button>
       </header>
+
+      {gameState === 'playing' && (
+        <ScoreHUD scoredNotes={scoredNotes} />
+      )}
 
       <StaffRenderer
         notes={notesRef.current}

@@ -1,4 +1,5 @@
 // Full 88-key piano keyboard (A0=MIDI 21 to C8=MIDI 108)
+import { useEffect, useRef } from 'react';
 
 const WHITE_W = 12;
 const WHITE_H = 72;
@@ -57,9 +58,28 @@ interface Props {
   expectedNote: string | null;
 }
 
+function parseNoteName(note: string): string {
+  const m = note.match(/^([A-G][#b]?)(\d+)$/);
+  if (!m) return note;
+  return m[1] + m[2];
+}
+
 export function VirtualKeyboard({ activeNote, expectedNote }: Props) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const activeMidi = activeNote ? noteNameToMidi(activeNote) : null;
   const expectedMidi = expectedNote ? noteNameToMidi(expectedNote) : null;
+
+  // Auto-scroll to center the expected key
+  useEffect(() => {
+    if (!expectedNote || !wrapperRef.current) return;
+    const midi = noteNameToMidi(expectedNote);
+    if (midi === null) return;
+    const key = KEYS.find(k => k.midi === midi);
+    if (!key) return;
+    const keyCenter = key.isBlack ? key.x + BLACK_W / 2 : key.x + WHITE_W / 2;
+    const wrapperWidth = wrapperRef.current.clientWidth;
+    wrapperRef.current.scrollTo({ left: keyCenter - wrapperWidth / 2, behavior: 'smooth' });
+  }, [expectedNote]);
 
   function getState(midi: number): KeyState {
     const isActive = midi === activeMidi;
@@ -73,8 +93,12 @@ export function VirtualKeyboard({ activeNote, expectedNote }: Props) {
   const whiteKeys = KEYS.filter(k => !k.isBlack);
   const blackKeys = KEYS.filter(k => k.isBlack);
 
+  // Find the expected key for glow overlay and label
+  const expectedKey = expectedMidi !== null ? KEYS.find(k => k.midi === expectedMidi) : undefined;
+  const expectedLabel = expectedNote ? parseNoteName(expectedNote) : '';
+
   return (
-    <div className="virtual-keyboard-wrap">
+    <div className="virtual-keyboard-wrap" ref={wrapperRef}>
       <svg
         className="virtual-keyboard"
         width={TOTAL_WIDTH}
@@ -116,6 +140,57 @@ export function VirtualKeyboard({ activeNote, expectedNote }: Props) {
             />
           );
         })}
+
+        {/* Pulsing glow overlay + note label on expected key */}
+        {expectedKey && (
+          <g className="key-expected-glow">
+            {expectedKey.isBlack ? (
+              <>
+                <rect
+                  x={expectedKey.x}
+                  y={0}
+                  width={BLACK_W}
+                  height={BLACK_H}
+                  rx={2}
+                  fill="#67e8f9"
+                />
+                <text
+                  x={expectedKey.x + BLACK_W / 2}
+                  y={BLACK_H / 2 + 3}
+                  textAnchor="middle"
+                  fontSize={7}
+                  fontWeight="bold"
+                  fill="#0d0d1a"
+                  style={{ pointerEvents: 'none' }}
+                >
+                  {expectedLabel}
+                </text>
+              </>
+            ) : (
+              <>
+                <rect
+                  x={expectedKey.x + 0.5}
+                  y={0.5}
+                  width={WHITE_W - 1}
+                  height={WHITE_H - 1}
+                  rx={2}
+                  fill="#67e8f9"
+                />
+                <text
+                  x={expectedKey.x + WHITE_W / 2}
+                  y={WHITE_H - 8}
+                  textAnchor="middle"
+                  fontSize={8}
+                  fontWeight="bold"
+                  fill="#1a1a2e"
+                  style={{ pointerEvents: 'none' }}
+                >
+                  {expectedLabel}
+                </text>
+              </>
+            )}
+          </g>
+        )}
       </svg>
     </div>
   );

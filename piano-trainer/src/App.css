@@ -96,6 +96,15 @@ body { background: var(--bg); min-height: 100vh; }
 .virtual-keyboard-wrap::-webkit-scrollbar-thumb { background: #334155; border-radius: 2px; }
 .virtual-keyboard { display: block; }
 
+@keyframes key-glow-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.85; }
+}
+.key-expected-glow {
+  animation: key-glow-pulse 0.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
 /* ─── Countdown ────────────────────────────────────────────────── */
 .countdown {
   position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -159,3 +168,102 @@ body { background: var(--bg); min-height: 100vh; }
 .score-screen__stat--wrong dd { color: var(--wrong); }
 .score-screen__stat--miss dd { color: var(--miss); }
 .score-screen__actions { display: flex; gap: 1rem; }
+
+/* ─── New Best Banner ─────────────────────────────────────────── */
+.new-best {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffd700;
+  animation: new-best-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes new-best-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.06); }
+}
+
+/* ─── Song Badge ──────────────────────────────────────────────── */
+.song-library__song-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.song-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--surface2);
+  flex-shrink: 0;
+}
+
+.song-badge--empty {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.song-badge__letter { font-weight: 800; }
+.song-badge__accuracy { font-weight: 500; opacity: 0.8; }
+
+.song-badge--s { color: #ffd700; background: rgba(255, 215, 0, 0.12); }
+.song-badge--a { color: #4ade80; background: rgba(74, 222, 128, 0.12); }
+.song-badge--b { color: #60a5fa; background: rgba(96, 165, 250, 0.12); }
+.song-badge--c { color: #fb923c; background: rgba(251, 146, 60, 0.12); }
+.song-badge--d { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+
+/* ─── Score HUD ────────────────────────────────────────────────── */
+.score-hud {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+.score-hud__stats {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--surface2);
+  border-radius: 999px;
+  padding: 0.45rem 1.4rem;
+}
+.score-hud__stat {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.score-hud__label {
+  font-size: 1rem;
+}
+.score-hud__value {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.score-hud__sublabel {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.score-hud__pop {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: score-hud-pop 0.6s ease-out forwards;
+}
+@keyframes score-hud-pop {
+  0%   { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+}
