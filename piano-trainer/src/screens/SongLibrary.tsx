@@ -1,8 +1,14 @@
 import { useEffect, useState } from 'react';
-import type { SongMeta, Difficulty } from '../types/song';
+import type { SongMeta, Difficulty, HandMode } from '../types/song';
 import { useGameStore } from '../stores/gameStore';
 import { getAllBestScores, type ScoreRecord } from '../lib/storage';
 import songsData from '../assets/songs.json';
+
+const HAND_MODES: { value: HandMode; label: string }[] = [
+  { value: 'right', label: 'Right Hand' },
+  { value: 'left',  label: 'Left Hand'  },
+  { value: 'both',  label: 'Both Hands' },
+];
 
 const songs = songsData as SongMeta[];
 
@@ -30,6 +36,8 @@ interface Props {
 export function SongLibrary({ onSelectSong, onOpenSettings }: Props) {
   const playMode = useGameStore((s) => s.playMode);
   const setPlayMode = useGameStore((s) => s.setPlayMode);
+  const handMode = useGameStore((s) => s.handMode);
+  const setHandMode = useGameStore((s) => s.setHandMode);
   const [bestScores, setBestScores] = useState<Record<string, ScoreRecord>>({});
   const [searchQuery, setSearchQuery] = useState('');
   const [filterDifficulty, setFilterDifficulty] = useState<'all' | Difficulty>('all');
@@ -92,6 +100,21 @@ export function SongLibrary({ onSelectSong, onOpenSettings }: Props) {
         >
           Practice
         </button>
+      </div>
+      <div className="mode-toggle mode-toggle--hand">
+        {HAND_MODES.map(({ value, label }) => {
+          const needsLeft = value === 'left' || value === 'both';
+          return (
+            <button
+              key={value}
+              className={`mode-toggle__btn${handMode === value ? ' mode-toggle__btn--active' : ''}${needsLeft ? ' mode-toggle__btn--hand' : ''}`}
+              onClick={() => setHandMode(value)}
+              title={needsLeft ? 'Requires a song with left-hand track' : undefined}
+            >
+              {label}
+            </button>
+          );
+        })}
       </div>
       <input
         type="text"

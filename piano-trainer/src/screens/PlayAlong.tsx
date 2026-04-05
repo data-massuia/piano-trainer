@@ -5,7 +5,7 @@ import { useAudioPlayback } from '../hooks/useAudioPlayback';
 import { useGameClock } from '../hooks/useGameClock';
 import { matchNote, markMissedNotes } from '../lib/noteMatching';
 import { calculateScore } from '../lib/scoring';
-import { parseMidi } from '../lib/midiParser';
+import { parseMidiMultiTrack, parseMidiAllTracks } from '../lib/midiParser';
 import { Countdown } from '../components/Countdown';
 import { PauseOverlay } from '../components/PauseOverlay';
 import { ScoreHUD } from '../components/ScoreHUD';
@@ -39,6 +39,7 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
   } = useGameStore();
 
   const notesRef = useRef<NoteEvent[]>([]);
+  const allNotesForAudioRef = useRef<NoteEvent[]>([]);
   const scoredRef = useRef<ScoredNote[]>([]);
   const nextPendingIdxRef = useRef<number>(0);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -87,7 +88,11 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
 
       let notes: NoteEvent[];
       try {
-        notes = parseMidi(buf, currentSong!.trackIndex);
+        const handMode = useGameStore.getState().handMode;
+        const rightTrack = currentSong!.rightHandTrack ?? currentSong!.trackIndex;
+        const leftTrack = currentSong!.leftHandTrack ?? null;
+        notes = parseMidiMultiTrack(buf, rightTrack, leftTrack, handMode);
+        allNotesForAudioRef.current = parseMidiAllTracks(buf, rightTrack, leftTrack);
       } catch (err) {
         if (!cancelled) setLoadError(`Could not parse MIDI: ${String(err)}`);
         return;
@@ -179,8 +184,8 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
   // Start audio when countdown finishes
   const onCountdownFinished = useCallback(async () => {
     startPlaying();
-    await start(notesRef.current, 120);
-  }, [start, startPlaying]);
+    await start(allNotesForAudioRef.current, currentSong?.bpm ?? 120);
+  }, [start, startPlaying, currentSong]);
 
   const handlePause = useCallback(() => {
     pauseGame();
@@ -233,11 +238,13 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
     );
   }
 
-  const expectedNote = scoredNotes.find(
+  const nextPending = scoredNotes.find(
     (sn) =>
       sn.result === 'pending' &&
       Math.abs(sn.expected.time - elapsedSeconds) < 0.15
-  )?.expected.name ?? null;
+  );
+  const expectedNote = nextPending?.expected.name ?? null;
+  const expectedHand = nextPending?.expected.hand ?? null;
 
   return (
     <div className="play-along">
@@ -282,6 +289,7 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
       <VirtualKeyboard
         activeNote={lastNote?.note ?? null}
         expectedNote={expectedNote}
+        expectedHand={expectedHand}
         waitingForNote={waitingForNote}
       />
 

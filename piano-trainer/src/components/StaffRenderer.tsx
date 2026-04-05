@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { NoteEvent, ScoredNote } from '../types/song';
+import type { NoteEvent, ScoredNote, Hand, NoteResult } from '../types/song';
 
 interface Props {
   notes: NoteEvent[];
@@ -32,12 +32,12 @@ function midiToDiatonicStep(midi: number): number {
   return octave * 7 + CHROMATIC_TO_DIATONIC[midi % 12] - E4_DIATONIC;
 }
 
-function resultColor(result: ScoredNote['result']): string {
+function noteColor(result: NoteResult, hand: Hand): string {
   switch (result) {
     case 'hit':     return '#30d158';
     case 'wrong':   return '#ff453a';
     case 'miss':    return '#48484a';
-    default:        return '#ffffff';
+    default:        return hand === 'right' ? '#64d2ff' : '#ff9f0a';
   }
 }
 
@@ -188,7 +188,7 @@ export function StaffRenderer({
 
         const y = noteY(note.midi);
         const result = scored[i]?.result ?? 'pending';
-        const color = resultColor(result);
+        const color = noteColor(result, note.hand);
         const isSharp = BLACK_SEMITONES.has(note.midi % 12);
 
         // Ledger lines
@@ -243,9 +243,10 @@ export function StaffRenderer({
 
         // Pulsing ring when this note is the one being waited on (practice mode)
         if (waitingIdx !== null && i === waitingIdx) {
+          const handColor = note.hand === 'right' ? 'rgba(100, 210, 255,' : 'rgba(255, 159, 10,';
           const pulse = Math.sin(performance.now() / 200) * 0.5 + 0.5;
           const alpha = 0.5 + pulse * 0.5;
-          ctx.strokeStyle = `rgba(10, 132, 255, ${alpha})`;
+          ctx.strokeStyle = `${handColor} ${alpha})`;
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.ellipse(x, y, NOTE_RX + 8, NOTE_RY + 8, -0.25, 0, Math.PI * 2);
@@ -256,13 +257,14 @@ export function StaffRenderer({
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
 
-          // Hint text above the label
+          // Hint text above the label with hand indicator
+          const handLabel = note.hand === 'right' ? 'RH' : 'LH';
           ctx.fillStyle = 'rgba(235,235,245,0.5)';
           ctx.font = '11px sans-serif';
-          ctx.fillText('▼ Play this note', x, labelY - 14);
+          ctx.fillText(`▼ Play this note (${handLabel})`, x, labelY - 14);
 
-          // Bold note name in Apple blue
-          ctx.fillStyle = '#0a84ff';
+          // Bold note name in hand color
+          ctx.fillStyle = note.hand === 'right' ? '#64d2ff' : '#ff9f0a';
           ctx.font = 'bold 18px sans-serif';
           ctx.fillText(note.name, x, labelY);
         }

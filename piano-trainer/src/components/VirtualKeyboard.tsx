@@ -1,5 +1,6 @@
 // Full 88-key piano keyboard (A0=MIDI 21 to C8=MIDI 108)
 import { useEffect, useRef } from 'react';
+import type { Hand } from '../types/song';
 
 const WHITE_W = 12;
 const WHITE_H = 72;
@@ -56,6 +57,7 @@ const STATE_COLOR: Record<KeyState, { white: string; black: string }> = {
 interface Props {
   activeNote: string | null;
   expectedNote: string | null;
+  expectedHand?: Hand | null;
   waitingForNote?: boolean;
 }
 
@@ -65,7 +67,7 @@ function parseNoteName(note: string): string {
   return m[1] + m[2];
 }
 
-export function VirtualKeyboard({ activeNote, expectedNote, waitingForNote = false }: Props) {
+export function VirtualKeyboard({ activeNote, expectedNote, expectedHand = null, waitingForNote = false }: Props) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const activeMidi = activeNote ? noteNameToMidi(activeNote) : null;
   const expectedMidi = expectedNote ? noteNameToMidi(expectedNote) : null;
@@ -99,6 +101,7 @@ export function VirtualKeyboard({ activeNote, expectedNote, waitingForNote = fal
   const expectedLabel = expectedNote ? parseNoteName(expectedNote) : '';
 
   const arrowOffset = waitingForNote ? 20 : 0;
+  const glowColor = expectedHand === 'left' ? '#ff9f0a' : '#64d2ff';
 
   return (
     <div className="virtual-keyboard-wrap" ref={wrapperRef}>
@@ -167,7 +170,7 @@ export function VirtualKeyboard({ activeNote, expectedNote, waitingForNote = fal
                   width={BLACK_W}
                   height={BLACK_H}
                   rx={2}
-                  fill="#0a84ff"
+                  fill={glowColor}
                 />
                 <text
                   x={expectedKey.x + BLACK_W / 2}
@@ -189,7 +192,7 @@ export function VirtualKeyboard({ activeNote, expectedNote, waitingForNote = fal
                   width={WHITE_W - 1}
                   height={WHITE_H - 1}
                   rx={2}
-                  fill="#0a84ff"
+                  fill={glowColor}
                 />
                 <text
                   x={expectedKey.x + WHITE_W / 2}

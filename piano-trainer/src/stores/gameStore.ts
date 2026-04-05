@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { GameState, ScoredNote, SongMeta, Score } from '../types/song';
+import type { GameState, ScoredNote, SongMeta, Score, HandMode } from '../types/song';
 
 interface GameStore {
   // Current state
@@ -9,6 +9,7 @@ interface GameStore {
   currentScore: Score | null;
   elapsedSeconds: number;
   playMode: 'continuous' | 'practice';
+  handMode: HandMode;
   waitingForNote: boolean;
 
   showNoteNames: boolean;
@@ -24,6 +25,7 @@ interface GameStore {
   updateScoredNotes: (notes: ScoredNote[]) => void;
   setElapsed: (seconds: number) => void;
   setPlayMode: (mode: 'continuous' | 'practice') => void;
+  setHandMode: (mode: HandMode) => void;
   setWaitingForNote: (waiting: boolean) => void;
   toggleNoteNames: () => void;
 }
@@ -35,6 +37,7 @@ export const useGameStore = create<GameStore>((set) => ({
   currentScore: null,
   elapsedSeconds: 0,
   playMode: 'continuous',
+  handMode: 'right',
   waitingForNote: false,
   showNoteNames: true,
 
@@ -59,6 +62,8 @@ export const useGameStore = create<GameStore>((set) => ({
   setElapsed: (seconds) => set({ elapsedSeconds: seconds }),
 
   setPlayMode: (mode) => set({ playMode: mode }),
+
+  setHandMode: (mode) => set({ handMode: mode }),
 
   setWaitingForNote: (waiting) => set({ waitingForNote: waiting }),
 

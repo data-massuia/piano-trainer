@@ -9,7 +9,9 @@
     "durationSeconds": 122,
     "noteCount": 840,
     "bpm": 145,
-    "order": 1
+    "order": 1,
+    "rightHandTrack": 4,
+    "leftHandTrack": null
   },
   {
     "id": "mary-had-a-little-lamb",
@@ -21,7 +23,9 @@
     "durationSeconds": 193,
     "noteCount": 3907,
     "bpm": 124,
-    "order": 2
+    "order": 2,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "hot-cross-buns",
@@ -33,7 +37,9 @@
     "durationSeconds": 15,
     "noteCount": 73,
     "bpm": 125,
-    "order": 3
+    "order": 3,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "twinkle-twinkle",
@@ -45,7 +51,9 @@
     "durationSeconds": 30,
     "noteCount": 90,
     "bpm": 95,
-    "order": 4
+    "order": 4,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "happy-birthday",
@@ -57,7 +65,9 @@
     "durationSeconds": 10,
     "noteCount": 32,
     "bpm": 95,
-    "order": 5
+    "order": 5,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "london-bridge",
@@ -69,7 +79,9 @@
     "durationSeconds": 19,
     "noteCount": 80,
     "bpm": 100,
-    "order": 6
+    "order": 6,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "jingle-bells",
@@ -81,7 +93,9 @@
     "durationSeconds": 73,
     "noteCount": 540,
     "bpm": 105,
-    "order": 7
+    "order": 7,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "fur-elise-opening",
@@ -93,7 +107,9 @@
     "durationSeconds": 128,
     "noteCount": 950,
     "bpm": 159,
-    "order": 8
+    "order": 8,
+    "rightHandTrack": 2,
+    "leftHandTrack": null
   },
   {
     "id": "amazing-grace",
@@ -105,7 +121,9 @@
     "durationSeconds": 69,
     "noteCount": 190,
     "bpm": 85,
-    "order": 9
+    "order": 9,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "minuet-g-major",
@@ -117,7 +135,9 @@
     "durationSeconds": 144,
     "noteCount": 815,
     "bpm": 120,
-    "order": 10
+    "order": 10,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "when-the-saints",
@@ -129,7 +149,9 @@
     "durationSeconds": 66,
     "noteCount": 2331,
     "bpm": 138,
-    "order": 11
+    "order": 11,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "moonlight-sonata",
@@ -141,7 +163,9 @@
     "durationSeconds": 663,
     "noteCount": 1146,
     "bpm": 25,
-    "order": 12
+    "order": 12,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "turkish-march",
@@ -153,7 +177,9 @@
     "durationSeconds": 224,
     "noteCount": 2851,
     "bpm": 120,
-    "order": 13
+    "order": 13,
+    "rightHandTrack": 1,
+    "leftHandTrack": 2
   },
   {
     "id": "row-row-row-your-boat",
@@ -165,7 +191,9 @@
     "durationSeconds": 19,
     "noteCount": 94,
     "bpm": 150,
-    "order": 14
+    "order": 14,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "old-macdonald",
@@ -177,7 +205,9 @@
     "durationSeconds": 43,
     "noteCount": 210,
     "bpm": 90,
-    "order": 15
+    "order": 15,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "baa-baa-black-sheep",
@@ -189,7 +219,9 @@
     "durationSeconds": 21,
     "noteCount": 72,
     "bpm": 92,
-    "order": 16
+    "order": 16,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "are-you-sleeping",
@@ -201,7 +233,9 @@
     "durationSeconds": 35,
     "noteCount": 88,
     "bpm": 110,
-    "order": 17
+    "order": 17,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "yankee-doodle",
@@ -213,7 +247,9 @@
     "durationSeconds": 84,
     "noteCount": 3266,
     "bpm": 134,
-    "order": 18
+    "order": 18,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "this-old-man",
@@ -225,7 +261,9 @@
     "durationSeconds": 24,
     "noteCount": 104,
     "bpm": 80,
-    "order": 19
+    "order": 19,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "pop-goes-the-weasel",
@@ -237,7 +275,9 @@
     "durationSeconds": 18,
     "noteCount": 97,
     "bpm": 158,
-    "order": 20
+    "order": 20,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "oh-susanna",
@@ -249,7 +289,9 @@
     "durationSeconds": 150,
     "noteCount": 6296,
     "bpm": 168,
-    "order": 21
+    "order": 21,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "camptown-races",
@@ -261,7 +303,9 @@
     "durationSeconds": 144,
     "noteCount": 1982,
     "bpm": 100,
-    "order": 22
+    "order": 22,
+    "rightHandTrack": 5,
+    "leftHandTrack": 1
   },
   {
     "id": "you-are-my-sunshine",
@@ -273,7 +317,9 @@
     "durationSeconds": 136,
     "noteCount": 2620,
     "bpm": 108,
-    "order": 23
+    "order": 23,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "home-on-the-range",
@@ -285,7 +331,9 @@
     "durationSeconds": 179,
     "noteCount": 3091,
     "bpm": 130,
-    "order": 24
+    "order": 24,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "oh-my-darling-clementine",
@@ -297,7 +345,9 @@
     "durationSeconds": 230,
     "noteCount": 1605,
     "bpm": 65,
-    "order": 25
+    "order": 25,
+    "rightHandTrack": 1,
+    "leftHandTrack": 8
   },
   {
     "id": "shell-be-coming",
@@ -309,7 +359,9 @@
     "durationSeconds": 120,
     "noteCount": 2670,
     "bpm": 135,
-    "order": 26
+    "order": 26,
+    "rightHandTrack": 3,
+    "leftHandTrack": 4
   },
   {
     "id": "silent-night",
@@ -321,7 +373,9 @@
     "durationSeconds": 111,
     "noteCount": 338,
     "bpm": 39,
-    "order": 27
+    "order": 27,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "joy-to-the-world",
@@ -333,7 +387,9 @@
     "durationSeconds": 54,
     "noteCount": 350,
     "bpm": 85,
-    "order": 28
+    "order": 28,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "o-christmas-tree",
@@ -345,7 +401,9 @@
     "durationSeconds": 72,
     "noteCount": 232,
     "bpm": 60,
-    "order": 29
+    "order": 29,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "deck-the-halls",
@@ -357,7 +415,9 @@
     "durationSeconds": 85,
     "noteCount": 532,
     "bpm": 90,
-    "order": 30
+    "order": 30,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "we-wish-you-merry-christmas",
@@ -369,7 +429,9 @@
     "durationSeconds": 85,
     "noteCount": 1422,
     "bpm": 76,
-    "order": 31
+    "order": 31,
+    "rightHandTrack": 4,
+    "leftHandTrack": null
   },
   {
     "id": "the-first-noel",
@@ -381,7 +443,9 @@
     "durationSeconds": 179,
     "noteCount": 3643,
     "bpm": 90,
-    "order": 32
+    "order": 32,
+    "rightHandTrack": 7,
+    "leftHandTrack": null
   },
   {
     "id": "auld-lang-syne",
@@ -393,7 +457,9 @@
     "durationSeconds": 79,
     "noteCount": 388,
     "bpm": 100,
-    "order": 33
+    "order": 33,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "greensleeves",
@@ -405,7 +471,9 @@
     "durationSeconds": 192,
     "noteCount": 216,
     "bpm": 30,
-    "order": 34
+    "order": 34,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "scarborough-fair",
@@ -417,7 +485,9 @@
     "durationSeconds": 105,
     "noteCount": 704,
     "bpm": 78,
-    "order": 35
+    "order": 35,
+    "rightHandTrack": 3,
+    "leftHandTrack": null
   },
   {
     "id": "hes-got-the-whole-world",
@@ -429,7 +499,9 @@
     "durationSeconds": 251,
     "noteCount": 2933,
     "bpm": 90,
-    "order": 36
+    "order": 36,
+    "rightHandTrack": 4,
+    "leftHandTrack": 5
   },
   {
     "id": "skip-to-my-lou",
@@ -441,7 +513,9 @@
     "durationSeconds": 82,
     "noteCount": 2380,
     "bpm": 100,
-    "order": 37
+    "order": 37,
+    "rightHandTrack": 1,
+    "leftHandTrack": 3
   },
   {
     "id": "down-in-the-valley",
@@ -453,7 +527,9 @@
     "durationSeconds": 33,
     "noteCount": 200,
     "bpm": 110,
-    "order": 38
+    "order": 38,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "red-river-valley",
@@ -465,7 +541,9 @@
     "durationSeconds": 144,
     "noteCount": 1791,
     "bpm": 89,
-    "order": 39
+    "order": 39,
+    "rightHandTrack": 4,
+    "leftHandTrack": 6
   },
   {
     "id": "my-bonnie",
@@ -477,7 +555,9 @@
     "durationSeconds": 140,
     "noteCount": 3823,
     "bpm": 167,
-    "order": 40
+    "order": 40,
+    "rightHandTrack": 1,
+    "leftHandTrack": 7
   },
   {
     "id": "good-night-ladies",
@@ -489,7 +569,9 @@
     "durationSeconds": 271,
     "noteCount": 5063,
     "bpm": 156,
-    "order": 41
+    "order": 41,
+    "rightHandTrack": 1,
+    "leftHandTrack": 7
   },
   {
     "id": "this-land-is-your-land",
@@ -501,7 +583,9 @@
     "durationSeconds": 30,
     "noteCount": 220,
     "bpm": 127,
-    "order": 42
+    "order": 42,
+    "rightHandTrack": 3,
+    "leftHandTrack": null
   },
   {
     "id": "michael-row-the-boat",
@@ -513,7 +597,9 @@
     "durationSeconds": 378,
     "noteCount": 7397,
     "bpm": 94,
-    "order": 43
+    "order": 43,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "the-entertainer",
@@ -525,7 +611,9 @@
     "durationSeconds": 24,
     "noteCount": 108,
     "bpm": 135,
-    "order": 44
+    "order": 44,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "gymnopedie-no-1",
@@ -537,7 +625,9 @@
     "durationSeconds": 154,
     "noteCount": 447,
     "bpm": 91,
-    "order": 45
+    "order": 45,
+    "rightHandTrack": 6,
+    "leftHandTrack": null
   },
   {
     "id": "clair-de-lune-theme",
@@ -549,7 +639,9 @@
     "durationSeconds": 353,
     "noteCount": 1498,
     "bpm": 54,
-    "order": 46
+    "order": 46,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "arabesque-burgmuller",
@@ -561,7 +653,9 @@
     "durationSeconds": 2538,
     "noteCount": 2912,
     "bpm": 10,
-    "order": 47
+    "order": 47,
+    "rightHandTrack": 1,
+    "leftHandTrack": 3
   },
   {
     "id": "canon-in-d-melody",
@@ -573,7 +667,9 @@
     "durationSeconds": 875,
     "noteCount": 2711,
     "bpm": 64,
-    "order": 48
+    "order": 48,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "jesu-joy",
@@ -585,7 +681,9 @@
     "durationSeconds": 320,
     "noteCount": 2693,
     "bpm": 40,
-    "order": 49
+    "order": 49,
+    "rightHandTrack": 1,
+    "leftHandTrack": 3
   },
   {
     "id": "air-on-g-string",
@@ -597,7 +695,9 @@
     "durationSeconds": 296,
     "noteCount": 2058,
     "bpm": 30,
-    "order": 50
+    "order": 50,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "ave-maria-schubert",
@@ -609,7 +709,9 @@
     "durationSeconds": 183,
     "noteCount": 996,
     "bpm": 110,
-    "order": 51
+    "order": 51,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "barcarolle-offenbach",
@@ -621,7 +723,9 @@
     "durationSeconds": 261,
     "noteCount": 1624,
     "bpm": 120,
-    "order": 52
+    "order": 52,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "the-swan-saint-saens",
@@ -633,7 +737,9 @@
     "durationSeconds": 197,
     "noteCount": 1036,
     "bpm": 50,
-    "order": 53
+    "order": 53,
+    "rightHandTrack": 2,
+    "leftHandTrack": null
   },
   {
     "id": "waltz-a-minor-chopin",
@@ -645,7 +751,9 @@
     "durationSeconds": 314,
     "noteCount": 1905,
     "bpm": 120,
-    "order": 54
+    "order": 54,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "prelude-op28-no4",
@@ -657,7 +765,9 @@
     "durationSeconds": 299,
     "noteCount": 1002,
     "bpm": 50,
-    "order": 55
+    "order": 55,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "sonatina-clementi",
@@ -669,7 +779,9 @@
     "durationSeconds": 246,
     "noteCount": 1568,
     "bpm": 52,
-    "order": 56
+    "order": 56,
+    "rightHandTrack": 4,
+    "leftHandTrack": 1
   },
   {
     "id": "country-dance-beethoven",
@@ -681,7 +793,9 @@
     "durationSeconds": 182,
     "noteCount": 1777,
     "bpm": 140,
-    "order": 57
+    "order": 57,
+    "rightHandTrack": 8,
+    "leftHandTrack": null
   },
   {
     "id": "romance-beethoven",
@@ -693,7 +807,9 @@
     "durationSeconds": 286,
     "noteCount": 224,
     "bpm": 128,
-    "order": 58
+    "order": 58,
+    "rightHandTrack": 3,
+    "leftHandTrack": 4
   },
   {
     "id": "german-dance-schubert",
@@ -705,7 +821,9 @@
     "durationSeconds": 145,
     "noteCount": 1016,
     "bpm": 100,
-    "order": 59
+    "order": 59,
+    "rightHandTrack": 2,
+    "leftHandTrack": null
   },
   {
     "id": "sweet-dreams-schumann",
@@ -717,7 +835,9 @@
     "durationSeconds": 223,
     "noteCount": 459,
     "bpm": 35,
-    "order": 60
+    "order": 60,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "wild-horseman-schumann",
@@ -729,7 +849,9 @@
     "durationSeconds": 295,
     "noteCount": 2387,
     "bpm": 124,
-    "order": 61
+    "order": 61,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "spinning-song",
@@ -741,7 +863,9 @@
     "durationSeconds": 96,
     "noteCount": 492,
     "bpm": 60,
-    "order": 62
+    "order": 62,
+    "rightHandTrack": 2,
+    "leftHandTrack": null
   },
   {
     "id": "sonatina-g-beethoven",
@@ -753,7 +877,9 @@
     "durationSeconds": 398,
     "noteCount": 3760,
     "bpm": 130,
-    "order": 63
+    "order": 63,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "hark-herald-angels",
@@ -765,7 +891,9 @@
     "durationSeconds": 168,
     "noteCount": 775,
     "bpm": 75,
-    "order": 64
+    "order": 64,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "o-holy-night",
@@ -777,7 +905,9 @@
     "durationSeconds": 14,
     "noteCount": 128,
     "bpm": 140,
-    "order": 65
+    "order": 65,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "what-child-is-this",
@@ -789,7 +919,9 @@
     "durationSeconds": 255,
     "noteCount": 3064,
     "bpm": 63,
-    "order": 66
+    "order": 66,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "we-three-kings",
@@ -801,7 +933,9 @@
     "durationSeconds": 98,
     "noteCount": 310,
     "bpm": 60,
-    "order": 67
+    "order": 67,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "good-king-wenceslas",
@@ -813,7 +947,9 @@
     "durationSeconds": 62,
     "noteCount": 426,
     "bpm": 132,
-    "order": 68
+    "order": 68,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "god-rest-ye-merry",
@@ -825,7 +961,9 @@
     "durationSeconds": 61,
     "noteCount": 370,
     "bpm": 150,
-    "order": 69
+    "order": 69,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "angels-we-have-heard",
@@ -837,7 +975,9 @@
     "durationSeconds": 101,
     "noteCount": 520,
     "bpm": 100,
-    "order": 70
+    "order": 70,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "o-come-all-ye-faithful",
@@ -849,7 +989,9 @@
     "durationSeconds": 92,
     "noteCount": 438,
     "bpm": 105,
-    "order": 71
+    "order": 71,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "away-in-a-manger",
@@ -861,7 +1003,9 @@
     "durationSeconds": 65,
     "noteCount": 282,
     "bpm": 88,
-    "order": 72
+    "order": 72,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "o-little-town-bethlehem",
@@ -873,7 +1017,9 @@
     "durationSeconds": 85,
     "noteCount": 388,
     "bpm": 90,
-    "order": 73
+    "order": 73,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "bach-prelude-c-major",
@@ -885,7 +1031,9 @@
     "durationSeconds": 236,
     "noteCount": 1318,
     "bpm": 120,
-    "order": 74
+    "order": 74,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "bach-invention-no1",
@@ -897,7 +1045,9 @@
     "durationSeconds": 88,
     "noteCount": 508,
     "bpm": 120,
-    "order": 75
+    "order": 75,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "eine-kleine-nachtmusik",
@@ -909,7 +1059,9 @@
     "durationSeconds": 341,
     "noteCount": 31879,
     "bpm": 135,
-    "order": 76
+    "order": 76,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "sonata-k331-theme",
@@ -921,7 +1073,9 @@
     "durationSeconds": 1089,
     "noteCount": 12742,
     "bpm": 120,
-    "order": 77
+    "order": 77,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "symphony-no40-theme",
@@ -933,7 +1087,9 @@
     "durationSeconds": 220,
     "noteCount": 2628,
     "bpm": 32,
-    "order": 78
+    "order": 78,
+    "rightHandTrack": 5,
+    "leftHandTrack": 6
   },
   {
     "id": "pathetique-adagio",
@@ -945,7 +1101,9 @@
     "durationSeconds": 350,
     "noteCount": 1654,
     "bpm": 25,
-    "order": 79
+    "order": 79,
+    "rightHandTrack": 2,
+    "leftHandTrack": null
   },
   {
     "id": "waldstein-theme",
@@ -957,7 +1115,9 @@
     "durationSeconds": 577,
     "noteCount": 15232,
     "bpm": 211,
-    "order": 80
+    "order": 80,
+    "rightHandTrack": 9,
+    "leftHandTrack": 10
   },
   {
     "id": "nocturne-op9-no2",
@@ -969,7 +1129,9 @@
     "durationSeconds": 248,
     "noteCount": 1299,
     "bpm": 120,
-    "order": 81
+    "order": 81,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "etude-op10-no3-tristesse",
@@ -981,7 +1143,9 @@
     "durationSeconds": 159,
     "noteCount": 2208,
     "bpm": 124,
-    "order": 82
+    "order": 82,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "raindrop-prelude",
@@ -993,7 +1157,9 @@
     "durationSeconds": 309,
     "noteCount": 1518,
     "bpm": 70,
-    "order": 83
+    "order": 83,
+    "rightHandTrack": 2,
+    "leftHandTrack": null
   },
   {
     "id": "waltz-csharp-minor",
@@ -1005,7 +1171,9 @@
     "durationSeconds": 128,
     "noteCount": 1065,
     "bpm": 120,
-    "order": 84
+    "order": 84,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "liebestraum-no3",
@@ -1017,7 +1185,9 @@
     "durationSeconds": 317,
     "noteCount": 1885,
     "bpm": 108,
-    "order": 85
+    "order": 85,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "hungarian-dance-no5",
@@ -1029,7 +1199,9 @@
     "durationSeconds": 304,
     "noteCount": 1826,
     "bpm": 34,
-    "order": 86
+    "order": 86,
+    "rightHandTrack": 3,
+    "leftHandTrack": 4
   },
   {
     "id": "toccata-fugue-theme",
@@ -1041,7 +1213,9 @@
     "durationSeconds": 1384,
     "noteCount": 6112,
     "bpm": 25,
-    "order": 87
+    "order": 87,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "harmonious-blacksmith",
@@ -1053,7 +1227,9 @@
     "durationSeconds": 965,
     "noteCount": 7574,
     "bpm": 61,
-    "order": 88
+    "order": 88,
+    "rightHandTrack": 3,
+    "leftHandTrack": 4
   },
   {
     "id": "sugar-plum-fairy",
@@ -1065,7 +1241,9 @@
     "durationSeconds": 1110,
     "noteCount": 33302,
     "bpm": 120,
-    "order": 89
+    "order": 89,
+    "rightHandTrack": 23,
+    "leftHandTrack": 26
   },
   {
     "id": "waltz-of-flowers",
@@ -1077,7 +1255,9 @@
     "durationSeconds": 104,
     "noteCount": 1235,
     "bpm": 60,
-    "order": 90
+    "order": 90,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   },
   {
     "id": "the-moldau-theme",
@@ -1089,7 +1269,9 @@
     "durationSeconds": 644,
     "noteCount": 15398,
     "bpm": 80,
-    "order": 91
+    "order": 91,
+    "rightHandTrack": 1,
+    "leftHandTrack": 8
   },
   {
     "id": "spring-vivaldi",
@@ -1101,7 +1283,9 @@
     "durationSeconds": 402,
     "noteCount": 554,
     "bpm": 80,
-    "order": 92
+    "order": 92,
+    "rightHandTrack": 5,
+    "leftHandTrack": 1
   },
   {
     "id": "revolutionary-etude",
@@ -1113,7 +1297,9 @@
     "durationSeconds": 112,
     "noteCount": 1337,
     "bpm": 169,
-    "order": 93
+    "order": 93,
+    "rightHandTrack": 2,
+    "leftHandTrack": null
   },
   {
     "id": "la-campanella-theme",
@@ -1125,7 +1311,9 @@
     "durationSeconds": 264,
     "noteCount": 4404,
     "bpm": 100,
-    "order": 94
+    "order": 94,
+    "rightHandTrack": 0,
+    "leftHandTrack": null
   },
   {
     "id": "moonlight-sonata-3rd",
@@ -1137,7 +1325,9 @@
     "durationSeconds": 586,
     "noteCount": 8573,
     "bpm": 159,
-    "order": 95
+    "order": 95,
+    "rightHandTrack": 2,
+    "leftHandTrack": null
   },
   {
     "id": "clair-de-lune-main",
@@ -1149,6 +1339,8 @@
     "durationSeconds": 353,
     "noteCount": 1498,
     "bpm": 54,
-    "order": 96
+    "order": 96,
+    "rightHandTrack": 1,
+    "leftHandTrack": null
   }
 ]

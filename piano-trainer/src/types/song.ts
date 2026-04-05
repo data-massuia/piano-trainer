@@ -1,4 +1,6 @@
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
+export type Hand = 'left' | 'right';
+export type HandMode = 'both' | 'right' | 'left';
 
 export interface SongMeta {
   id: string;
@@ -6,7 +8,9 @@ export interface SongMeta {
   artist: string;
   difficulty: Difficulty;
   midiFile: string;
-  trackIndex: number;
+  trackIndex: number;            // backward compat, = rightHandTrack
+  rightHandTrack: number;
+  leftHandTrack: number | null;  // null = no LH track available
   durationSeconds: number;
   noteCount: number;
   bpm?: number;
@@ -22,6 +26,8 @@ export interface NoteEvent {
   time: number;
   /** Duration in seconds */
   duration: number;
+  /** Which hand this note belongs to */
+  hand: Hand;
 }
 
 export interface DetectedNote {

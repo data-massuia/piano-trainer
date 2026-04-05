@@ -261,6 +261,67 @@ function analyzeMidi(buf) {
   return { bpm: Math.round(bpm), durationSeconds: Math.round(durationSeconds), noteCount: totalNotes, trackCount: numTracks, format };
 }
 
+// ─── Find the best left-hand track ───────────────────────────────
+// Returns track index or null if no suitable candidate is found.
+// Heuristic: must have ≥20% of melody track's note count, AND lower average MIDI pitch.
+function findLeftHandTrack(buf, melodyTrackIndex) {
+  const data = new Uint8Array(buf);
+  let pos = 0;
+
+  function read8()  { return data[pos++]; }
+  function read16() { return (read8() << 8) | read8(); }
+  function read32() { return (read16() << 16) | read16(); }
+  function readVar() {
+    let v = 0, b;
+    do { b = read8(); v = (v << 7) | (b & 0x7f); } while (b & 0x80);
+    return v;
+  }
+
+  if (read32() !== 0x4D546864) return null;
+  read32();
+  read16(); // format
+  const numTracks = read16();
+  read16(); // ticks
+
+  const trackStats = [];
+  for (let t = 0; t < numTracks; t++) {
+    if (pos + 8 > data.length || read32() !== 0x4D54726B) break;
+    const trackLen = read32();
+    const trackEnd = pos + trackLen;
+    let notes = 0, pitchSum = 0;
+
+    while (pos < trackEnd) {
+      readVar();
+      const b = data[pos++];
+      if ((b & 0xf0) === 0x90) {
+        const note = read8(); const vel = read8();
+        if (vel > 0) { notes++; pitchSum += note; }
+      } else if ((b & 0xf0) === 0x80 || (b & 0xf0) === 0xa0 || (b & 0xf0) === 0xb0 || (b & 0xf0) === 0xe0) { read8(); read8(); }
+      else if ((b & 0xf0) === 0xc0 || (b & 0xf0) === 0xd0) { read8(); }
+      else if (b === 0xff) { read8(); const len = readVar(); pos += len; }
+      else if (b === 0xf0 || b === 0xf7) { const len = readVar(); pos += len; }
+    }
+    pos = trackEnd;
+    trackStats.push({ index: t, notes, avgPitch: notes > 0 ? pitchSum / notes : 0 });
+  }
+
+  const melody = trackStats[melodyTrackIndex];
+  if (!melody || melody.notes === 0) return null;
+
+  const minNotes = Math.max(5, melody.notes * 0.2);
+  let best = null;
+
+  for (const track of trackStats) {
+    if (track.index === melodyTrackIndex) continue;
+    if (track.notes < minNotes) continue;
+    if (track.avgPitch >= melody.avgPitch) continue;
+    // Pick candidate with most notes (most complete left-hand part)
+    if (!best || track.notes > best.notes) best = track;
+  }
+
+  return best ? best.index : null;
+}
+
 // ─── Find the track with the most notes (melody track) ───────────
 function findMelodyTrack(buf) {
   const data = new Uint8Array(buf);
@@ -335,14 +396,18 @@ async function main() {
 
       const { bpm, durationSeconds, noteCount } = analyzeMidi(buf);
       const melodyTrack = findMelodyTrack(buf);
+      const leftTrack   = findLeftHandTrack(buf, melodyTrack);
 
       // Update songs.json entry
       song.bpm = bpm;
       song.durationSeconds = Math.max(durationSeconds, 1);
       song.noteCount = noteCount;
       song.trackIndex = melodyTrack;
+      song.rightHandTrack = melodyTrack;
+      song.leftHandTrack  = leftTrack ?? null;
 
-      console.log(`OK  (${durationSeconds}s, ${noteCount} notes, bpm=${bpm}, track=${melodyTrack})`);
+      const lhStr = leftTrack !== null ? `lh=${leftTrack}` : 'lh=none';
+      console.log(`OK  (${durationSeconds}s, ${noteCount} notes, bpm=${bpm}, rh=${melodyTrack}, ${lhStr})`);
       downloaded++;
     } catch (err) {
       console.log(`FAIL (${err.message})`);
