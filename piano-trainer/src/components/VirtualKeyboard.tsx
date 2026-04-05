@@ -47,10 +47,10 @@ function noteNameToMidi(name: string): number | null {
 }
 
 const STATE_COLOR: Record<KeyState, { white: string; black: string }> = {
-  idle:     { white: '#ffffff', black: '#1a1a1a' },
-  hit:      { white: '#4ade80', black: '#16a34a' },
-  wrong:    { white: '#f87171', black: '#dc2626' },
-  expected: { white: '#93c5fd', black: '#3b82f6' },
+  idle:     { white: '#ffffff', black: '#1c1c1e' },
+  hit:      { white: '#30d158', black: '#248a3d' },
+  wrong:    { white: '#ff453a', black: '#c0392b' },
+  expected: { white: '#0a84ff', black: '#0060df' },
 };
 
 interface Props {
@@ -167,7 +167,7 @@ export function VirtualKeyboard({ activeNote, expectedNote, waitingForNote = fal
                   width={BLACK_W}
                   height={BLACK_H}
                   rx={2}
-                  fill="#67e8f9"
+                  fill="#0a84ff"
                 />
                 <text
                   x={expectedKey.x + BLACK_W / 2}
@@ -175,7 +175,7 @@ export function VirtualKeyboard({ activeNote, expectedNote, waitingForNote = fal
                   textAnchor="middle"
                   fontSize={7}
                   fontWeight="bold"
-                  fill="#0d0d1a"
+                  fill="#000000"
                   style={{ pointerEvents: 'none' }}
                 >
                   {expectedLabel}
@@ -189,7 +189,7 @@ export function VirtualKeyboard({ activeNote, expectedNote, waitingForNote = fal
                   width={WHITE_W - 1}
                   height={WHITE_H - 1}
                   rx={2}
-                  fill="#67e8f9"
+                  fill="#0a84ff"
                 />
                 <text
                   x={expectedKey.x + WHITE_W / 2}
@@ -197,7 +197,7 @@ export function VirtualKeyboard({ activeNote, expectedNote, waitingForNote = fal
                   textAnchor="middle"
                   fontSize={8}
                   fontWeight="bold"
-                  fill="#1a1a2e"
+                  fill="#000000"
                   style={{ pointerEvents: 'none' }}
                 >
                   {expectedLabel}

@@ -7,11 +7,11 @@ export function LevelMeter({ level }: Props) {
 
   let fillColor: string;
   if (pct < 40) {
-    fillColor = "#4ade80";
+    fillColor = "#30d158";
   } else if (pct < 70) {
-    fillColor = "#facc15";
+    fillColor = "#ffd60a";
   } else {
-    fillColor = "#f87171";
+    fillColor = "#ff453a";
   }
 
   return (

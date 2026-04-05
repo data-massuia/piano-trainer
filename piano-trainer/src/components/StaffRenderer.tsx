@@ -34,10 +34,10 @@ function midiToDiatonicStep(midi: number): number {
 
 function resultColor(result: ScoredNote['result']): string {
   switch (result) {
-    case 'hit':     return '#4ade80';
-    case 'wrong':   return '#f87171';
-    case 'miss':    return '#64748b';
-    default:        return '#e2e8f0';
+    case 'hit':     return '#30d158';
+    case 'wrong':   return '#ff453a';
+    case 'miss':    return '#48484a';
+    default:        return '#ffffff';
   }
 }
 
@@ -120,7 +120,7 @@ export function StaffRenderer({
       const currentBpm = bpmRef.current;
 
       // ── Background ────────────────────────────────────────────────
-      ctx.fillStyle = '#1a1a2e';
+      ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, width, height);
 
       // ── Beat lines ────────────────────────────────────────────────
@@ -148,7 +148,7 @@ export function StaffRenderer({
       }
 
       // ── Staff lines ───────────────────────────────────────────────
-      ctx.strokeStyle = '#475569';
+      ctx.strokeStyle = 'rgba(255,255,255,0.15)';
       ctx.lineWidth = 1;
       for (let i = 0; i < 5; i++) {
         const y = staffTop + i * LINE_SPACING + 0.5;
@@ -159,13 +159,13 @@ export function StaffRenderer({
       }
 
       // ── Treble clef ───────────────────────────────────────────────
-      ctx.fillStyle = '#94a3b8';
+      ctx.fillStyle = 'rgba(235,235,245,0.5)';
       ctx.font = `${LINE_SPACING * 5.2}px serif`;
       ctx.textBaseline = 'alphabetic';
       ctx.fillText('𝄞', 6, bottomLineY + LINE_SPACING * 0.3);
 
       // ── Playhead line ─────────────────────────────────────────────
-      ctx.strokeStyle = 'rgba(148, 197, 253, 0.8)';
+      ctx.strokeStyle = 'rgba(10, 132, 255, 0.9)';
       ctx.lineWidth = 2;
       ctx.setLineDash([]);
       ctx.beginPath();
@@ -174,7 +174,7 @@ export function StaffRenderer({
       ctx.stroke();
 
       // Playhead glow
-      ctx.strokeStyle = 'rgba(148, 197, 253, 0.2)';
+      ctx.strokeStyle = 'rgba(10, 132, 255, 0.2)';
       ctx.lineWidth = 8;
       ctx.beginPath();
       ctx.moveTo(PLAYHEAD_X, staffTop - 12);
@@ -192,7 +192,7 @@ export function StaffRenderer({
         const isSharp = BLACK_SEMITONES.has(note.midi % 12);
 
         // Ledger lines
-        drawLedgerLines(x, note.midi, '#475569');
+        drawLedgerLines(x, note.midi, 'rgba(255,255,255,0.2)');
 
         // Sharp symbol
         if (isSharp) {
@@ -245,7 +245,7 @@ export function StaffRenderer({
         if (waitingIdx !== null && i === waitingIdx) {
           const pulse = Math.sin(performance.now() / 200) * 0.5 + 0.5;
           const alpha = 0.5 + pulse * 0.5;
-          ctx.strokeStyle = `rgba(148, 197, 253, ${alpha})`;
+          ctx.strokeStyle = `rgba(10, 132, 255, ${alpha})`;
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.ellipse(x, y, NOTE_RX + 8, NOTE_RY + 8, -0.25, 0, Math.PI * 2);
@@ -257,12 +257,12 @@ export function StaffRenderer({
           ctx.textBaseline = 'middle';
 
           // Hint text above the label
-          ctx.fillStyle = '#94a3b8';
+          ctx.fillStyle = 'rgba(235,235,245,0.5)';
           ctx.font = '11px sans-serif';
           ctx.fillText('▼ Play this note', x, labelY - 14);
 
-          // Bold note name in cyan
-          ctx.fillStyle = '#67e8f9';
+          // Bold note name in Apple blue
+          ctx.fillStyle = '#0a84ff';
           ctx.font = 'bold 18px sans-serif';
           ctx.fillText(note.name, x, labelY);
         }
