@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import * as Tone from 'tone';
 import type { NoteEvent } from '../types/song';
 import { useSettingsStore } from '../stores/settingsStore';
@@ -9,11 +9,15 @@ interface PlaybackControls {
   resume: () => void;
   stop: () => void;
   getElapsedSeconds: () => number;
+  muted: boolean;
+  toggleMute: () => void;
 }
 
 export function useAudioPlayback(onFinished: () => void): PlaybackControls {
   const synthRef = useRef<Tone.Synth | null>(null);
   const scheduledEventsRef = useRef<number[]>([]);
+  const [muted, setMuted] = useState(false);
+  const mutedRef = useRef(false);
 
   const clearScheduled = useCallback(() => {
     scheduledEventsRef.current.forEach((id) => Tone.getDraw().cancel(id));
@@ -48,7 +52,9 @@ export function useAudioPlayback(onFinished: () => void): PlaybackControls {
 
       notes.forEach((note) => {
         transport.schedule((time) => {
-          synthRef.current?.triggerAttackRelease(note.name, note.duration, time);
+          if (!mutedRef.current) {
+            synthRef.current?.triggerAttackRelease(note.name, note.duration, time);
+          }
         }, note.time);
       });
 
@@ -78,5 +84,10 @@ export function useAudioPlayback(onFinished: () => void): PlaybackControls {
     return Tone.getTransport().seconds;
   }, []);
 
-  return { start, pause, resume, stop, getElapsedSeconds };
+  const toggleMute = useCallback(() => {
+    mutedRef.current = !mutedRef.current;
+    setMuted(mutedRef.current);
+  }, []);
+
+  return { start, pause, resume, stop, getElapsedSeconds, muted, toggleMute };
 }

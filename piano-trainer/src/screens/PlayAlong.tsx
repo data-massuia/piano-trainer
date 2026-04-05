@@ -58,7 +58,7 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
     onFinished();
   }, [currentSong, finishGame, onFinished]);
 
-  const { start, pause, resume, stop } = useAudioPlayback(handleFinished);
+  const { start, pause, resume, stop, muted, toggleMute } = useAudioPlayback(handleFinished);
 
   useGameClock();
 
@@ -251,6 +251,14 @@ export function PlayAlong({ onFinished, onQuit }: Props) {
             style={{ opacity: showNoteNames ? 1 : 0.4 }}
           >
             A♪
+          </button>
+          <button
+            className="btn btn--icon"
+            onClick={toggleMute}
+            title={muted ? 'Unmute song' : 'Mute song'}
+            style={{ opacity: muted ? 0.4 : 1 }}
+          >
+            {muted ? '🔇' : '🔊'}
           </button>
           <button className="btn btn--icon" onClick={handlePause} title="Pause (Space)">
             ⏸
